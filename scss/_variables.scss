@@ -1,0 +1,47 @@
+// ------------------------------------------------------------
+// Art direction: "Warm editorial + one loud pop"
+// The brand orange (#F8971C) stays the hero. Charcoal shifts to a
+// warm ink, white shifts to paper/cream so the orange glows.
+// ------------------------------------------------------------
+$orange:      #F8971C;
+$orange-deep: #E2740B;
+$orange-ink:  #A35200; // orange for text on paper (WCAG AA)
+$peach:       #FFDDB0;
+
+$ink:         #1A1714; // warm near-black
+$ink-2:       #2A2520;
+$muted:       #6B6259;
+$paper:       #FBF7F0; // page background (never pure white)
+$cream:       #F3EADC;
+$card:        #FFFDF9;
+$line:        rgba($ink, .1);
+
+$font-body:    "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-display: "Bricolage Grotesque", $font-body;
+
+$r-sm: 12px;
+$r:    22px;
+$r-lg: 32px;
+
+$ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+$ease-inout:  cubic-bezier(0.76, 0, 0.24, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+$shadow:    0 1px 2px rgba($ink, .05), 0 10px 30px -10px rgba($ink, .18);
+$shadow-lg: 0 30px 80px -20px rgba($ink, .35);
+
+// Mobile-first breakpoints (min-width only)
+$bp-sm: 36em;  // 576
+$bp-md: 48em;  // 768
+$bp-lg: 64em;  // 1024
+$bp-xl: 80em;  // 1280
+
+@mixin from($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @content; }
+  }
+}

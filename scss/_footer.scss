@@ -1,0 +1,54 @@
+.site-footer {
+  background: $ink;
+  color: rgba($paper, .65);
+  font-size: .9375rem;
+  overflow: hidden;
+
+  a {
+    color: rgba($paper, .85);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size .4s $ease-out, color .2s;
+    @include hover { color: $orange; background-size: 100% 1px; }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 4rem 2rem;
+  }
+
+  &__brand img { width: 140px; margin-bottom: 1rem; }
+  &__brand p { max-width: 22rem; }
+
+  &__heading {
+    margin-bottom: 1rem;
+    font-family: $font-body;
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $orange;
+  }
+
+  ul li { padding: .3rem 0; }
+
+  &__legal {
+    display: grid;
+    gap: .75rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid rgba($paper, .1);
+    font-size: .8125rem;
+
+    p { margin: 0; }
+    ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+    ul li { padding: 0; }
+  }
+
+  @include from($bp-sm) { &__grid { grid-template-columns: repeat(2, 1fr); } }
+
+  @include from($bp-lg) {
+    &__grid { grid-template-columns: 2fr 1fr 1fr 1.3fr; padding-block: 6rem 2rem; }
+    &__legal { grid-template-columns: 1fr auto; align-items: center; }
+  }
+}

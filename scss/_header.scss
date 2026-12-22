@@ -1,0 +1,197 @@
+.promo-bar {
+  background: $orange;
+  color: $ink;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-align: center;
+  padding: .625rem 1.25rem;
+
+  p { margin: 0; }
+  a { color: $ink; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; @include hover { text-decoration-thickness: 2px; } }
+
+  &__fine { display: block; opacity: .8; font-size: .8125rem; a { color: inherit; font-weight: 400; } }
+
+  @include from($bp-md) { &__fine { display: inline; margin-left: .5rem; } }
+}
+
+// Floating pill nav (dark so the white logo reads)
+.site-header {
+  position: sticky;
+  top: .75rem;
+  z-index: 100;
+  padding-inline: .75rem;
+  margin-top: .75rem;
+
+  // At the top: no bar, a larger dark logo on the page.
+  // Scrolled: the ink bar grows from the right edge to the left,
+  // slides in behind the logo, and the logo shrinks and swaps to the white file.
+  &__pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: .5rem .5rem .5rem 1.25rem;
+    border-radius: 999px;
+    transition: padding .5s $ease-out, max-width .6s $ease-out;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: $ink;
+      box-shadow: 0 10px 30px -12px rgba($ink, .5);
+      clip-path: inset(0 0 0 100% round 999px);
+      transition: clip-path .7s $ease-inout;
+    }
+  }
+
+  // Two logo files stacked: the dark one shows at the top, the white one once the bar arrives
+  &__logo {
+    position: relative;
+    display: block;
+    width: 150px;
+    transition: width .5s $ease-out;
+
+    img { display: block; width: 100%; height: auto; transition: opacity .3s ease .2s; }
+  }
+
+  &__logo-light {
+    position: absolute;
+    left: 0; top: 50%;
+    translate: 0 -50%;
+    opacity: 0;
+  }
+
+  // Desktop links and the quiet button read dark until the bar arrives
+  @include from($bp-lg) {
+    .site-nav__list a, .site-nav__actions .btn--quiet { color: $ink; }
+    .site-nav__list a { @include hover { color: $ink; background: rgba($ink, .06); } }
+  }
+
+  &.is-scrolled,
+  .nav-open & {
+    .site-header__pill::before { clip-path: inset(0 0 0 0 round 999px); }
+    .site-header__logo { width: 100px; }
+    .site-header__logo-dark { opacity: 0; transition-delay: .1s; }
+    .site-header__logo-light { opacity: 1; transition-delay: .15s; }
+
+    @include from($bp-lg) {
+      .site-nav__list a { color: rgba($paper, .8); @include hover { color: $paper; background: rgba($paper, .08); } }
+      .site-nav__actions .btn--quiet { color: $paper; }
+    }
+  }
+
+  @include from($bp-md) {
+    padding-inline: 1.5rem;
+    &__logo { width: 184px; }
+  }
+
+  @include from($bp-lg) {
+    &.is-scrolled .site-header__pill { max-width: 64rem; padding: .375rem .5rem .375rem 1.25rem; }
+  }
+}
+
+.nav-toggle {
+  position: relative;
+  width: 48px; height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: $orange;
+  cursor: pointer;
+
+  &__bar,
+  &__bar::before,
+  &__bar::after {
+    position: absolute;
+    left: 15px;
+    width: 18px; height: 2px;
+    background: $ink;
+    border-radius: 2px;
+    transition: transform .4s $ease-spring, background-color .2s;
+  }
+  &__bar { top: 23px; }
+  &__bar::before, &__bar::after { content: ""; left: 0; }
+  &__bar::before { top: -6px; }
+  &__bar::after  { top: 6px; }
+
+  &[aria-expanded="true"] {
+    .nav-toggle__bar { background: transparent; }
+    .nav-toggle__bar::before { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle__bar::after  { transform: translateY(-6px) rotate(-45deg); }
+  }
+
+  @include from($bp-lg) { display: none; }
+}
+
+.site-nav {
+  // Mobile: full-screen sheet
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7rem 1.5rem 2rem;
+  background: $ink;
+  clip-path: circle(0% at calc(100% - 3rem) 2.5rem);
+  visibility: hidden;
+  transition: clip-path .7s $ease-inout, visibility 0s linear .7s;
+
+  &.is-open {
+    clip-path: circle(150% at calc(100% - 3rem) 2.5rem);
+    visibility: visible;
+    transition: clip-path .7s $ease-inout, visibility 0s;
+  }
+
+  &__list a {
+    display: block;
+    padding: .5rem 0;
+    color: $paper;
+    font-family: $font-display;
+    font-size: clamp(2.25rem, 10vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    @include hover { color: $orange; }
+  }
+
+  &__actions { display: grid; gap: .75rem; }
+  &__actions .btn--quiet { border-color: rgba($paper, .25); }
+
+  @include from($bp-lg) {
+    position: static;
+    z-index: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    background: none;
+    clip-path: none;
+    visibility: visible;
+    transition: none;
+
+    &__list {
+      display: flex;
+      gap: .25rem;
+
+      a {
+        padding: .5rem .875rem;
+        border-radius: 999px;
+        font-family: $font-body;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: rgba($paper, .8);
+        transition: background-color .25s, color .25s;
+        @include hover { color: $paper; background: rgba($paper, .08); }
+      }
+    }
+
+    &__actions { display: flex; gap: .25rem; }
+    &__actions .btn--quiet { border-color: transparent; }
+  }
+}
