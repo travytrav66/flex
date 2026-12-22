@@ -51,6 +51,7 @@
   }
 
   &--outline {
+    background: transparent;
     border-color: $ink;
     color: $ink;
     &::before { background: $ink; }

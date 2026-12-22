@@ -1,0 +1,685 @@
+// ------------------------------------------------------------
+// Interactive course page (course-details.html, js/course.js)
+// Everything brand-specific comes from _variables.scss, so another
+// site can reuse this file with its own variables.
+// ------------------------------------------------------------
+$right:      #25693F;
+$right-bg:   #E3F0E2;
+$wrong:      #A32A1B;
+$wrong-bg:   #FBE6E0;
+$vein:       #3D6B8C;
+$measure:    42rem;
+
+@mixin panel($bg) {
+  padding: 1.5rem 1.25rem;
+  border-radius: $r;
+  background: $bg;
+  @include from($bp-md) { padding: 2.25rem; }
+}
+
+// The course outline takes over the sticky spot, so the site header scrolls away here
+.course-page {
+  .site-header { position: relative; top: 0; }
+  &.has-player { padding-bottom: 5.5rem; }
+}
+
+// ---------- Hero ----------
+.course-hero {
+  padding-block: 2.5rem 3.5rem;
+
+  &__grid { display: grid; gap: 2.5rem; }
+
+  &__back { margin-bottom: 1rem; font-weight: 600; }
+
+  &__title {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.5rem, 5.4vw + .75rem, 4.75rem);
+    letter-spacing: -0.045em;
+    line-height: .95;
+  }
+
+  &__resume { margin: 1.25rem 0 0; color: $muted; }
+
+  @include from($bp-lg) {
+    padding-block: 4.5rem 5.5rem;
+    &__grid { grid-template-columns: minmax(0, 1fr) 22rem; align-items: center; gap: 5rem; }
+  }
+}
+
+.course-facts {
+  dl { margin: 0; display: grid; gap: .875rem; }
+  dt { font-size: .875rem; color: $muted; }
+  dd { margin: 0; font-weight: 600; line-height: 1.35; }
+}
+
+.objectives {
+  background: $cream;
+  padding-block: 3rem;
+
+  &__grid { display: grid; gap: 1.5rem; }
+  h2 { margin: 0; font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
+
+  ul { display: grid; gap: 1rem 2.5rem; }
+  li { padding-top: .875rem; border-top: 2px solid $ink; line-height: 1.45; }
+
+  @include from($bp-md) { ul { grid-template-columns: repeat(2, 1fr); } }
+  @include from($bp-lg) {
+    padding-block: 4.5rem;
+    &__grid { grid-template-columns: 17rem minmax(0, 1fr); gap: 4rem; }
+  }
+}
+
+// ---------- Layout ----------
+.course {
+  padding-bottom: 4rem;
+
+  &__body { padding-top: 2rem; min-width: 0; }
+
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 4rem;
+    padding-block: 4.5rem 7rem;
+    &__body { padding-top: 0; }
+  }
+}
+
+// ---------- Outline: sticky bar on phones, sticky sidebar on desktop ----------
+.outline {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin-inline: -1.25rem;
+  background: $ink;
+  color: $paper;
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 56px;
+    padding: .5rem 1.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 1rem/1.25 $font-body;
+    text-align: left;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      flex: none;
+      width: 9px; height: 9px;
+      margin: -4px 4px 0 0;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      transition: rotate .3s $ease-out, margin .3s $ease-out;
+    }
+    &[aria-expanded="true"]::after { rotate: 225deg; margin-top: 6px; }
+    &:focus-visible { outline-offset: -4px; }
+  }
+
+  &__current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  &__pct { color: $orange; font-variant-numeric: tabular-nums; }
+  &__status { display: none; }
+
+  &__list {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - 56px);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .75rem 1.25rem 2rem;
+    background: $ink;
+  }
+  &.is-open &__list { display: block; }
+
+  &__item + &__item { border-top: 1px solid rgba($paper, .12); }
+
+  &__link {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+    gap: .5rem;
+    align-items: baseline;
+    padding: .75rem 0;
+    color: $paper;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    @include hover { color: $orange; }
+  }
+  &__num { color: $orange; font-variant-numeric: tabular-nums; }
+
+  &__done:not([hidden]) {
+    display: block;
+    align-self: center;
+    justify-self: end;
+    width: 12px; height: 7px;
+    margin-top: -4px;
+    border: solid $orange;
+    border-width: 0 0 2.5px 2.5px;
+    rotate: -45deg;
+  }
+
+  &__topics {
+    display: none;
+    padding: 0 0 .75rem 1.75rem;
+
+    a {
+      display: block;
+      padding: .5rem 0;
+      color: rgba($paper, .72);
+      font-size: 1rem;
+      line-height: 1.3;
+      text-decoration: none;
+      @include hover { color: $paper; }
+      &[aria-current] { color: $orange; font-weight: 600; }
+    }
+  }
+  &__item.is-current &__topics { display: block; }
+
+  @include from($bp-md) { margin-inline: -2.5rem; &__toggle, &__list { padding-inline: 2.5rem; } }
+
+  @include from($bp-lg) {
+    top: 1.5rem;
+    align-self: start;
+    margin: 0;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    background: none;
+    color: $ink;
+
+    &__bar { display: none; }
+    &__list { overscroll-behavior: auto; } // the page keeps scrolling with the pointer over the menu
+    &__status { display: block; margin: .625rem 0 1rem; font-size: 1rem; color: $muted; strong { color: $ink; font-variant-numeric: tabular-nums; } }
+
+    &__list { display: block; position: static; max-height: none; overflow: visible; padding: 0; background: none; }
+    &__item + &__item { border-color: $line; }
+    &__link { padding: .625rem 0; color: $ink; font-size: 1.0625rem; @include hover { color: $orange-ink; } }
+    &__num { color: $orange-ink; }
+    &__done:not([hidden]) { border-color: $orange-ink; }
+    &__topics a { padding: .3rem 0; color: $muted; @include hover { color: $ink; } &[aria-current] { color: $orange-ink; } }
+  }
+}
+
+.progress {
+  height: 4px;
+  background: rgba($paper, .18);
+  overflow: hidden;
+
+  span { display: block; height: 100%; background: $orange; transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .15s linear; }
+
+  @include from($bp-lg) { height: 8px; border-radius: 999px; background: $cream; span { border-radius: inherit; } }
+}
+
+// ---------- Lessons ----------
+.lesson {
+  & + & { margin-top: 4rem; }
+  @include from($bp-lg) { & + & { margin-top: 6rem; } }
+
+  &__head {
+    @include panel($ink);
+    margin-bottom: 2rem;
+    color: $paper;
+
+    h2 { margin: 0; font-size: clamp(2rem, 4vw + .75rem, 3.5rem); }
+  }
+  &__num { margin: 0 0 .5rem; color: $orange; font-family: $font-display; font-weight: 700; }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin: 1.5rem 0 0;
+    color: rgba($paper, .75);
+  }
+}
+
+.listen {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .5rem 1.125rem .5rem .875rem;
+  border: 1.5px solid rgba($paper, .35);
+  border-radius: 999px;
+  background: none;
+  color: $paper;
+  font: 600 1rem/1.2 $font-body;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s;
+  @include hover { background: $orange; border-color: $orange; color: $ink; }
+
+  &[hidden] { display: none; }
+  svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+.prose {
+  font-size: clamp(1.125rem, .2vw + 1.05rem, 1.25rem);
+  line-height: 1.6;
+
+  > p, > h3, > h4, > h5, > .sources, .case > p, .case h5, .decision__reveal > p { max-width: $measure; }
+
+  h3 { margin: 3.5rem 0 .75rem; font-size: clamp(1.625rem, 1.5vw + 1.1rem, 2.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+  h4 { margin: 2.5rem 0 .625rem; font-family: $font-display; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+  h5 { margin: 1.75rem 0 .375rem; font-family: $font-body; font-size: 1.125em; font-weight: 700; line-height: 1.3; }
+  h4 + h5 { margin-top: 1rem; }
+
+  sup { line-height: 0; font-size: .7em; a { padding: .5em .2em; text-decoration: none; font-weight: 700; } }
+
+  > :first-child { margin-top: 0; }
+
+  .is-speaking { background: $peach; box-shadow: 0 0 0 .375rem $peach; border-radius: 4px; }
+}
+
+.sources { margin-bottom: 1rem; font-size: 1rem; color: $muted; a { color: inherit; padding-block: .25rem; } }
+
+.ptable {
+  width: 100%;
+  max-width: $measure;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  line-height: 1.3;
+
+  caption { margin-bottom: .5rem; text-align: left; font-weight: 700; }
+  th, td { padding: .75rem .75rem .75rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid $line; }
+  thead th { font-size: 1rem; color: $muted; font-weight: 600; border-bottom: 2px solid $ink; }
+  tbody th { font-weight: 600; }
+  td { font-variant-numeric: tabular-nums; }
+}
+
+// ---------- Key terms ----------
+.term {
+  color: inherit;
+  text-decoration: underline dotted $orange-deep;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
+.tip {
+  position: absolute;
+  z-index: 60;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem 1.125rem;
+  border-radius: $r-sm;
+  background: $ink;
+  color: $paper;
+  font-size: 1rem;
+  line-height: 1.45;
+  box-shadow: $shadow-lg;
+
+  strong { display: block; margin-bottom: .25rem; color: $orange; font-family: $font-display; }
+}
+
+.flips {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  @include from($bp-sm) { grid-template-columns: repeat(2, 1fr); }
+}
+
+.flip {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 11rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $ink;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1200px;
+  border-radius: $r;
+
+  &__side {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.375rem;
+    border-radius: $r;
+    backface-visibility: hidden;
+    transition: transform .6s $ease-out, visibility 0s .3s;
+  }
+  &__front { background: $peach; }
+  &__back { background: $ink; color: $paper; font: 400 1.0625rem/1.45 $font-body; justify-content: center; transform: rotateY(180deg); visibility: hidden; }
+
+  &__name { font: 700 1.375rem/1.15 $font-display; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  &__hint { font: 600 1rem/1.2 $font-body; color: $orange-ink; }
+
+  &[aria-expanded="true"] {
+    .flip__front { transform: rotateY(-180deg); visibility: hidden; }
+    .flip__back { transform: none; visibility: visible; }
+  }
+}
+
+// Study deck: once JS is running, the cards stack and show one at a time.
+// They share a grid cell, so the deck keeps the height of its longest card.
+.deck {
+  &.is-live { max-width: 34rem; margin-top: 1.25rem; }
+
+  &.is-live .flips {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding-bottom: 1.5rem;
+
+    // The edges of the cards underneath
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: auto 1rem .75rem;
+      height: 4rem;
+      border-radius: $r;
+      background: mix($orange, $peach, 45%);
+    }
+    &::before { inset: auto 2rem 0; background: $orange; }
+
+    li {
+      grid-area: 1 / 1;
+      z-index: 1;
+      opacity: 0; // js/course.js also makes these inert
+      &.is-on { z-index: 2; opacity: 1; }
+    }
+  }
+
+  .flip { min-height: 17rem; }
+  .flip__side { padding: 1.5rem; @include from($bp-sm) { padding: 1.75rem; } }
+  .flip__name { font-size: clamp(1.375rem, 7vw, 2.5rem); line-height: 1.02; letter-spacing: -0.035em; }
+  .flip__back { font-size: 1.125rem; }
+
+  &__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+  &__count { font-size: 1rem; color: $muted; font-variant-numeric: tabular-nums; }
+  .btn[disabled] { opacity: .35; pointer-events: none; }
+}
+
+// ---------- Photos ----------
+.photo {
+  display: grid;
+  gap: 1rem;
+  margin: 2.5rem 0;
+
+  img { width: 100%; height: auto; border-radius: $r; object-fit: cover; }
+
+  &--pair { @include from($bp-sm) { grid-template-columns: repeat(2, 1fr); } }
+
+  @include from($bp-lg) { margin-block: 3rem; }
+}
+
+// ---------- Step-by-step diagrams (off for now: remove "hidden" from a .stepper figure to show it) ----------
+.stepper {
+  @include panel($card);
+  margin: 2.5rem 0;
+  box-shadow: $shadow;
+
+  &__title { margin-bottom: 1rem; font: 700 1.375rem/1.2 $font-display; letter-spacing: -0.02em; }
+
+  &__art {
+    max-width: 36rem;
+    margin-inline: auto;
+
+    svg { width: 100%; overflow: visible; }
+    text { font: 600 15px $font-body; fill: $ink; }
+    .d-big { font: 800 24px $font-display; }
+    .d-soft { font-weight: 400; fill: $muted; }
+    .d-onink { fill: $paper; }
+  }
+
+  &__steps { margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.5; }
+  &__step + &__step { margin-top: .75rem; }
+  &__note { margin: 1rem 0 0; font-size: 1rem; color: $muted; }
+
+  &__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+  &__count { font-size: 1rem; color: $muted; font-variant-numeric: tabular-nums; }
+  .btn[disabled] { opacity: .35; pointer-events: none; }
+
+  // Once JS is running: one step at a time, stacked so the height never jumps
+  &.is-live &__steps { display: grid; }
+  &.is-live &__step { grid-area: 1 / 1; margin: 0; max-width: $measure; visibility: hidden; opacity: 0; transition: opacity .35s; &.is-on { visibility: visible; opacity: 1; } }
+  &.is-live [data-show] { opacity: 0; visibility: hidden; transition: opacity .45s $ease-out, visibility 0s .45s; &.is-on { opacity: 1; visibility: visible; transition-delay: 0s; } }
+}
+
+.d-limb   { fill: $peach; }
+.d-artery { fill: none; stroke: $orange-deep; stroke-width: 18; }
+.d-vein   { fill: none; stroke: $vein; stroke-width: 18; &--pinched { stroke-width: 5; } }
+.d-flow   { fill: none; stroke: $card; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 15; animation: flow 1.2s linear infinite; }
+.d-fibers path { fill: none; stroke: rgba($ink, .22); stroke-width: 7; stroke-linecap: round; }
+.d-fibers--on path { stroke: $orange-ink; }
+.d-dots circle { fill: $ink; stroke: $card; stroke-width: 1.5; }
+.d-cuff   { fill: $ink; &--idle { fill: $card; stroke: $ink; stroke-width: 2; } }
+.d-lead   { fill: none; stroke: $ink; stroke-width: 2; stroke-linecap: round; }
+.d-table  { fill: none; stroke: rgba($ink, .35); stroke-width: 5; stroke-linecap: round; }
+.d-body   { fill: $peach; &--arm { fill: mix($orange, $peach, 35%); } }
+.d-point  { fill: $orange-deep; stroke: $card; stroke-width: 2; }
+.d-zone   { fill: $right-bg; &--stop { fill: mix($wrong, $wrong-bg, 45%); } &--warn { fill: $orange; } }
+.d-screen { fill: $ink; }
+.d-wave   { fill: none; stroke: $orange; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.d-gauge  { fill: $cream; }
+.d-fill   { fill: $orange; }
+
+@keyframes flow { to { stroke-dashoffset: -16; } }
+
+.chain-stack { display: grid; }
+.stepper.is-live .chain { grid-area: 1 / 1; }
+
+.chain {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: .875rem 1rem;
+    border-radius: $r-sm;
+    background: $peach;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+  li + li::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: -1.125rem;
+    width: 9px; height: 9px;
+    border: solid $ink;
+    border-width: 0 2px 2px 0;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  li:last-child { background: $orange; }
+
+  .is-live & { margin: 0; }
+
+  @include from($bp-xl) {
+    grid-template-columns: repeat(4, 1fr);
+    li { min-height: 8rem; padding: .875rem .75rem; }
+    li + li::before { left: -1.125rem; top: 50%; transform: translateY(-50%) rotate(-45deg); }
+  }
+}
+.stepper--wide .stepper__art { max-width: none; }
+
+// ---------- Answer options (quiz and cases) ----------
+.option {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: .75rem;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: .625rem 1rem .625rem .625rem;
+  border: 2px solid $line;
+  border-radius: $r-sm;
+  background: $card;
+  color: $ink;
+  font: 400 1.0625rem/1.35 $font-body;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+  @include hover { border-color: $ink; }
+
+  &__key {
+    display: grid;
+    place-items: center;
+    width: 2.25rem; height: 2.25rem;
+    border-radius: 8px;
+    background: $cream;
+    font: 700 1rem/1 $font-display;
+  }
+
+  &[aria-disabled="true"] { cursor: default; @include hover { border-color: $line; } }
+
+  &.is-right, &.is-right:hover { border-color: $right; background: $right-bg; .option__key { background: $right; color: $card; } }
+  &.is-wrong, &.is-wrong:hover { border-color: $wrong; background: $wrong-bg; .option__key { background: $wrong; color: $card; } }
+}
+
+// ---------- Knowledge check ----------
+.check {
+  @include panel($cream);
+  margin-top: 3.5rem;
+
+  &__head { margin-bottom: 1.5rem; h3 { margin: 0 0 .375rem; } p { margin: 0; font-size: 1.0625rem; color: $muted; } }
+  &__list { display: grid; gap: 2.5rem; }
+  &__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; &:not(.is-on) { display: none; } margin-top: 2rem; }
+  &__score { margin: 0; font: 700 1.25rem/1.2 $font-display; }
+}
+
+.question {
+  max-width: $measure;
+  &__text { margin-bottom: .875rem; font-weight: 700; font-size: 1.1875rem; line-height: 1.35; }
+  &__options { display: grid; gap: .625rem; }
+}
+
+.feedback {
+  &__body { margin: .875rem 0 0; font-size: 1.0625rem; line-height: 1.5; }
+  &__verdict { color: $wrong; }
+  .is-correct &__verdict { color: $right; }
+}
+
+// ---------- Case studies ----------
+.case {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid $ink;
+
+  .prose & .case__title { margin-top: 0; }
+}
+
+.decision {
+  @include panel($peach);
+  margin-top: 1.75rem;
+
+  &__label { margin: 0 0 .5rem; font-weight: 700; color: mix($ink, $orange-ink, 20%); }
+  &__q { max-width: $measure; margin: 0 0 1.25rem; font: 700 clamp(1.25rem, 1vw + 1rem, 1.625rem)/1.2 $font-display; letter-spacing: -0.02em; }
+  &__options { display: grid; gap: .625rem; max-width: $measure; }
+
+  .option { border-color: transparent; @include hover { border-color: $ink; } }
+  .option__why { margin: .5rem 0 .75rem; padding-left: .875rem; font-size: 1.0625rem; line-height: 1.5; }
+
+  &__status { font-weight: 700; &:not(:empty) { margin-top: 1rem; } }
+
+  &__reveal { margin-top: 1.5rem; }
+  .js &:not(.is-decided) &__reveal { display: none; }
+}
+
+.faq--course {
+  margin-top: 1rem;
+  summary { padding: 1.125rem 0; font-size: 1.125rem; line-height: 1.3; }
+  summary::after { width: 32px; height: 32px; font-size: 1.25rem; }
+  p { max-width: $measure; padding: 0 0 1.25rem; color: $ink; font-size: 1.0625rem; }
+  details { border-color: rgba($ink, .2); }
+}
+
+// ---------- References ----------
+.references {
+  margin-top: 4rem;
+  border-block: 2px solid $ink;
+
+  summary { padding: 1.25rem 0; cursor: pointer; font: 800 1.5rem/1 $font-display; }
+  h2 { display: inline; margin: 0; font-size: 1.75rem; }
+  ol { padding: 0 0 1.5rem 2.25rem; list-style: decimal; }
+  li { max-width: 48rem; padding: .375rem 0; font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; &::marker { color: $muted; } &:target { background: $peach; } }
+}
+
+// ---------- Exam and related courses ----------
+.exam {
+  &__inner { display: grid; gap: 1.5rem; }
+  &__title { margin: 0; font-size: clamp(3rem, 9vw, 6.5rem); line-height: .88; letter-spacing: -0.05em; }
+  &__side p { font-size: 1.25rem; margin-bottom: 1.5rem; max-width: 30rem; }
+
+  @include from($bp-lg) { &__inner { grid-template-columns: 1fr 1fr; align-items: end; gap: 4rem; } }
+}
+
+.related {
+  &__list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .25rem 1rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid $line;
+    color: $ink;
+    text-decoration: none;
+    transition: color .25s;
+    @include hover { color: $orange-ink; }
+
+    span { font: 800 clamp(1.375rem, 2vw + .75rem, 2.25rem)/1.05 $font-display; letter-spacing: -0.03em; }
+    small { grid-column: 1; font-size: 1rem; color: $muted; }
+    i { grid-area: 1 / 2 / span 2; font-style: normal; font-size: 1.5rem; }
+  }
+  &__all { margin: 2rem 0 0; }
+}
+
+// ---------- Audio player ----------
+.player {
+  position: fixed;
+  inset: auto .75rem .75rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: .5rem;
+  border-radius: $r;
+  background: $ink;
+  color: $paper;
+  box-shadow: $shadow-lg;
+
+  &[hidden] { display: none; }
+
+  &__btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    @include hover { background: rgba($paper, .12); }
+
+    svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &--main { background: $orange; color: $ink; @include hover { background: $peach; } }
+  }
+  .is-play { display: none; }
+  &.is-paused { .is-play { display: block; } .is-pause { display: none; } }
+
+  &__now { flex: 1; min-width: 0; margin: 0 .5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
+}
+
+@media print {
+  .outline, .player, .site-header, .promo-bar, .stepper__controls { display: none; }
+}
