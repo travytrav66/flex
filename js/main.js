@@ -116,4 +116,43 @@
     range.addEventListener('input', update);
     update();
   }
+
+  // ---- FAQ accordions: animate open and close ----
+  // Animates each <details> between its closed and open height; without JS they still open instantly.
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var summary = d.querySelector('summary');
+    if (!summary) return;
+    var anim = null;
+    var DUR = 420;
+    var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+    summary.addEventListener('click', function (e) {
+      if (reduceMotion || !d.animate) return; // let the browser toggle it instantly
+      e.preventDefault();
+      d.style.overflow = 'hidden';
+      var start = d.offsetHeight + 'px';
+      var opening = !d.open || d.classList.contains('is-closing');
+      if (anim) anim.cancel();
+
+      if (opening) {
+        d.classList.remove('is-closing');
+        d.open = true;
+        var end = d.offsetHeight + 'px';
+        anim = d.animate({ height: [start, end] }, { duration: DUR, easing: EASE });
+        var body = d.querySelector('summary ~ *');
+        if (body) body.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: DUR, easing: EASE });
+      } else {
+        d.classList.add('is-closing');
+        var endClosed = summary.offsetHeight + 'px';
+        anim = d.animate({ height: [start, endClosed] }, { duration: DUR - 80, easing: EASE });
+      }
+
+      anim.onfinish = function () {
+        if (d.classList.contains('is-closing')) { d.open = false; d.classList.remove('is-closing'); }
+        d.style.overflow = '';
+        anim = null;
+      };
+      anim.oncancel = function () { anim = null; };
+    });
+  });
 })();

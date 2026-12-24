@@ -420,6 +420,8 @@
   }
 
   details[open] summary::after { rotate: 135deg; background: $orange; border-color: $orange; }
+  // closing: the icon turns back as the panel starts to close (js/main.js adds .is-closing)
+  details.is-closing summary::after { rotate: 0deg; background: transparent; border-color: $ink; }
 
   p { margin: 0; padding: 0 3.5rem 1.75rem 0; color: $muted; }
 }

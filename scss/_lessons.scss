@@ -1,0 +1,92 @@
+// ------------------------------------------------------------
+// Short lessons version of a course page (course-lessons.html, js/lessons.js)
+// Builds on _course.scss. Without JS, every lesson shows on one page.
+// ------------------------------------------------------------
+.js [data-paged] {
+  [data-view]:not(.is-open), [data-lessons]:not(.is-open) { display: none; }
+  .lesson { margin-top: 0; }
+}
+[data-paged] :is(h1, h2)[tabindex]:focus { outline: none; }
+[data-paged] .decision :is(.decision__status, .decision__reveal > p):last-child { margin-bottom: 0; }
+
+// ---------- Section overview ----------
+.start {
+  display: grid;
+  gap: 2.5rem;
+  @include from($bp-lg) { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: center; gap: 5rem; }
+}
+
+.lesson-list {
+  border-top: 2px solid $ink;
+
+  a {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: .5rem;
+    align-items: baseline;
+    padding: 1.125rem 0;
+    border-bottom: 1px solid $line;
+    color: $ink;
+    text-decoration: none;
+    transition: color .25s;
+    @include hover { color: $orange-ink; }
+  }
+  b { color: $orange-ink; font-family: $font-display; font-variant-numeric: tabular-nums; }
+  span { font: 700 1.25rem/1.15 $font-display; letter-spacing: -0.02em; }
+  small { font-size: 1rem; color: $muted; }
+}
+
+// ---------- Inside a lesson ----------
+.outline__link[aria-current] { color: $orange; @include from($bp-lg) { color: $orange-ink; } }
+
+.clinic {
+  @include panel($orange);
+  margin: 1.5rem 0 2rem;
+  font-size: clamp(1.1875rem, .5vw + 1.05rem, 1.375rem);
+  line-height: 1.45;
+
+  .prose & h3 { margin: 0 0 .75rem; font-size: 1.5rem; }
+  p { max-width: $measure; margin: 0; }
+}
+
+.check--quick, .check--again { margin-block: 2.5rem; }
+.check--quick .check__foot { justify-content: flex-start; margin-top: 1.25rem; }
+
+.option.is-picked, .option.is-picked:hover { border-color: $ink; .option__key { background: $ink; color: $paper; } }
+
+.recall { font-weight: 700; }
+
+.more {
+  max-width: $measure;
+  margin-top: 1.5rem;
+  border-block: 1px solid rgba($ink, .25);
+  & + & { margin-top: 0; border-top: 0; }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: .75rem 0;
+    font: 700 1.1875rem/1.25 $font-display;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; flex: none; width: 1.5rem; color: $orange-ink; font-size: 1.625rem; line-height: 1; text-align: center; }
+    @include hover { color: $orange-ink; }
+  }
+  &[open] summary::after { content: "–"; }
+  &__body { padding-bottom: .75rem; }
+}
+
+.finish {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px solid $ink;
+
+  .prose & h3 { margin: 0 0 .75rem; font-size: clamp(2rem, 4vw + .75rem, 3.5rem); }
+  p { max-width: $measure; margin-bottom: 1.5rem; }
+  &__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+}

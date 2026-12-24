@@ -3,6 +3,8 @@
 (function () {
   var main = document.querySelector('[data-course]');
   if (!main) return;
+  // data-paged: js/lessons.js shows one lesson at a time and keeps its own progress, so scroll tracking stays off
+  var paged = main.hasAttribute('data-paged');
 
   var body = main.querySelector('.course__body');
   var each = function (sel, fn, root) { Array.prototype.forEach.call((root || main).querySelectorAll(sel), fn); };
@@ -45,6 +47,7 @@
 
   // The bar and percentage follow the page: 0% where the first section starts, 100% where the last one ends
   var renderProgress = function () {
+    if (paged) return;
     var top = lessons[0].getBoundingClientRect().top - LINE;
     var length = lessons[lessons.length - 1].getBoundingClientRect().bottom - window.innerHeight - top;
     var share = Math.min(1, Math.max(0, -top / Math.max(1, length)));
@@ -57,6 +60,7 @@
 
   // A section gets its tick once nearly all of what's showing in it has been on screen, and keeps it between visits
   var renderTicks = function () {
+    if (paged) return;
     var perLesson = {};
     blocks.forEach(function (b) {
       if (!saved.read[b.id] && !visible(b.el)) return;
@@ -84,6 +88,7 @@
     return found;
   };
   var trackPosition = function () {
+    if (paged) return;
     var lesson = above(lessons) || lessons[0];
     var topic = above(topics);
     if (topic && !lesson.contains(topic)) topic = null;
@@ -108,6 +113,7 @@
   var jumping = false;
   var settle;
   var markRead = function () {
+    if (paged) return;
     var y = window.scrollY;
     var skipped = Math.abs(y - lastY) > window.innerHeight;
     lastY = y;
@@ -146,7 +152,7 @@
   // ---- Resume ----
   var resume = main.querySelector('[data-resume]');
   var placeBlock = blocks.filter(function (b) { return b.id === saved.place; })[0];
-  if (placeBlock && placeBlock !== blocks[0]) {
+  if (resume && placeBlock && placeBlock !== blocks[0]) {
     resume.firstElementChild.textContent = 'Continue the course';
     var note = main.querySelector('[data-resume-note]');
     var heading = placeBlock.lesson.querySelector('h2');
@@ -205,6 +211,7 @@
           save();
           show(q);
           tally();
+          q.dispatchEvent(new CustomEvent('course:answer', { bubbles: true, detail: { id: q.getAttribute('data-question'), correct: q.classList.contains('is-correct') } }));
         });
       }, q);
       show(q);
@@ -482,11 +489,13 @@
       });
     });
     var start = main.querySelector('[data-listen-start]');
-    start.hidden = false;
-    start.addEventListener('click', function () {
-      var i = blocks.findIndex(function (b) { return b.id === saved.place && visible(b.el); });
-      play(Math.max(0, i));
-    });
+    if (start) {
+      start.hidden = false;
+      start.addEventListener('click', function () {
+        var i = blocks.findIndex(function (b) { return b.id === saved.place && visible(b.el); });
+        play(Math.max(0, i));
+      });
+    }
   }
 
   renderProgress();

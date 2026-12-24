@@ -1,0 +1,423 @@
+// ------------------------------------------------------------
+// Exam start page and exam page (js/exam.js)
+// Reuses .btn, .option, .ticket and .container from main.css.
+// ------------------------------------------------------------
+$alert:   #A32A1B;
+$measure: 44rem;
+
+.exam-start-page,
+.exam-page {
+  h1, h2, h3 { overflow-wrap: break-word; }
+}
+
+%exam-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+// ---------- Clock: digits over 30 ticks, one per minute ----------
+.clock {
+  &__label { display: block; font-size: 1rem; line-height: 1.2; }
+
+  &__digits {
+    display: flex;
+    font: 800 var(--clock-size, 4.5rem)/.9 $font-display;
+    letter-spacing: 0;
+
+    // Fixed-width cells so the time doesn't shift as it counts
+    span { width: .62em; text-align: center; }
+    .clock__colon { width: .3em; }
+  }
+
+  &__ticks {
+    display: grid;
+    grid-template-columns: repeat(30, 1fr);
+    gap: 3px;
+    height: 1.25rem;
+
+    i { border-radius: 2px; background: $orange; transition: background-color .4s, scale .4s $ease-out; transform-origin: bottom; }
+    i.is-spent { background: var(--clock-spent, #{rgba($ink, .16)}); scale: 1 .45; }
+  }
+}
+
+// ---------- Start page ----------
+.exam-start {
+  padding-block: 2.5rem 4rem;
+
+  &__grid { display: grid; gap: 2.5rem; }
+  &__kicker { margin-bottom: .75rem; font-size: 1.125rem; color: $muted; }
+  &__title { margin-bottom: 1.5rem; font-size: clamp(2.125rem, 4vw + 1rem, 4rem); line-height: 1; letter-spacing: -0.04em; }
+
+  &__notes {
+    display: grid;
+    gap: 1rem;
+    max-width: 38rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+
+    p { margin: 0; }
+  }
+
+  @include from($bp-lg) {
+    padding-block: 4.5rem 7rem;
+    &__grid { grid-template-columns: minmax(0, 1fr) 25rem; gap: 5rem; align-items: center; }
+  }
+}
+
+.exam-ticket {
+  .clock { display: grid; gap: .875rem; --clock-size: clamp(4.5rem, 24vw, 7rem); }
+  .clock__digits { margin-left: -.04em; }
+
+  &__facts {
+    display: grid;
+    gap: .75rem;
+    margin: 1.5rem 0;
+
+    div { display: flex; justify-content: space-between; gap: 1rem; padding-top: .75rem; border-top: 1px solid $line; }
+    dt { color: $muted; white-space: nowrap; }
+    dd { margin: 0; font-weight: 700; text-align: right; }
+  }
+
+  .btn { margin-top: 0; }
+  &__foot { margin: 1rem 0 0; font-size: 1rem; color: $muted; text-align: center; }
+}
+
+// ---------- Exam page ----------
+.exam-top {
+  .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+  img { width: 120px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+  @include from($bp-lg) { .container { min-height: 100px; } img { width: 150px; } }
+}
+
+.exam-layout {
+  display: grid;
+  // The rail comes first in the page so phones get it as a sticky bar on top
+  grid-template-columns: minmax(0, 1fr);
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    justify-content: space-between;
+    gap: 4rem;
+    padding-block: 1rem 6rem;
+    .exam-rail { grid-area: 1 / 2; }
+    .exam-form { grid-area: 1 / 1; }
+  }
+}
+
+// Phones: sticky ink bar with the clock; the question map opens under it.
+// Desktop: sticky panel beside the questions.
+.exam-rail {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  align-self: start;
+  margin-inline: -1.25rem;
+  background: $ink;
+  color: $paper;
+  transition: background-color .4s, color .4s;
+  --clock-spent: #{rgba($paper, .22)};
+
+  .clock { --clock-size: 1.875rem; }
+  .clock__label { @extend %exam-hidden; }
+  .clock__ticks { height: 6px; gap: 2px; padding-inline: 1.25rem; margin-bottom: .625rem; }
+
+  &__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: .25rem 1.25rem 0; }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 1rem/1.2 $font-body;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      width: 9px; height: 9px;
+      margin-top: -4px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      transition: rotate .3s $ease-out;
+    }
+    &[aria-expanded="true"]::after { rotate: 225deg; margin-top: 6px; }
+  }
+
+  &__map {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1.25rem 1.5rem;
+    background: $ink;
+    color: $paper;
+  }
+  &.is-open &__map { display: block; }
+
+  &__count { display: none; }
+
+  &__warning {
+    margin: 0;
+    padding: 0 1.25rem .625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    &:empty { display: none; }
+  }
+
+  // Under 5 minutes, then under 1 minute
+  &.is-low { background: $orange; color: $ink; --clock-spent: #{rgba($ink, .22)}; .clock__ticks i:not(.is-spent) { background: $ink; } }
+  &.is-last { background: $alert; color: $card; --clock-spent: #{rgba($card, .3)}; .clock__ticks i:not(.is-spent) { background: $card; } }
+
+  @include from($bp-md) {
+    margin-inline: -2.5rem;
+    &__bar, &__map, .clock__ticks, &__warning { padding-inline: 2.5rem; }
+  }
+
+  @include from($bp-lg) {
+    top: 1.5rem;
+    margin: 0;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    border-radius: $r;
+
+    .clock { --clock-size: 5.25rem; }
+    .clock__label { position: static; width: auto; height: auto; clip: auto; margin-bottom: .75rem; }
+    .clock__digits { margin-left: -.04em; }
+    .clock__ticks { height: 1.125rem; gap: 3px; margin: 1rem 0 0; padding-inline: 1.5rem; }
+
+    &__bar { display: block; min-height: 0; padding: 1.5rem 1.5rem 0; }
+    &__toggle { display: none; }
+    &__count { display: block; margin: 0 0 .875rem; font-weight: 600; }
+    &__warning { padding: .875rem 1.5rem 0; }
+    &__map { display: block; position: static; max-height: none; overflow: visible; margin-top: 1.25rem; padding: 1.25rem 1.5rem 1.5rem; }
+  }
+}
+
+.exam-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+
+  a {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border: 1.5px solid rgba($paper, .3);
+    border-radius: 8px;
+    color: $paper;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    @include hover { border-color: $paper; color: $paper; }
+
+    &.is-done { background: $orange; border-color: $orange; color: $ink; }
+    &.is-missed { border-color: $peach; border-width: 3px; }
+  }
+
+  @include from($bp-lg) { grid-template-columns: repeat(8, 1fr); gap: 5px; a { height: 30px; border-radius: 6px; } }
+}
+
+.exam-form {
+  min-width: 0;
+  max-width: $measure;
+  padding-block: 2rem 4rem;
+
+  @include from($bp-lg) { padding-block: 0; }
+}
+
+.exam-intro {
+  &__title { font-size: clamp(1.875rem, 3vw + 1rem, 3.25rem); line-height: 1.02; }
+}
+
+.exam-rules {
+  margin: 1.75rem 0 0;
+  padding: .5rem 1.25rem;
+  border-radius: $r;
+  background: $cream;
+
+  div { display: grid; gap: .25rem; padding-block: 1.125rem; }
+  div + div { border-top: 1px solid rgba($ink, .16); }
+  dt { font: 700 1.25rem/1.2 $font-display; letter-spacing: -0.02em; }
+  dd { margin: 0; line-height: 1.5; }
+
+  @include from($bp-sm) {
+    padding: .75rem 1.75rem;
+    div { grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; }
+  }
+}
+
+.exam-q {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: .5rem; // on top of the 6rem scroll-padding in _base.scss
+  margin-top: 3.5rem;
+
+  legend { display: grid; gap: .5rem; width: 100%; margin-bottom: 1rem; padding: 0; }
+  &__num { font-size: 1.0625rem; line-height: 1.2; color: $muted; }
+  &__text { font-weight: 600; font-size: clamp(1.1875rem, .4vw + 1.1rem, 1.375rem); line-height: 1.38; text-wrap: pretty; }
+  &__options { display: grid; gap: .625rem; }
+
+  &__error { margin: .75rem 0 0; color: $alert; font-weight: 700; }
+
+  @include from($bp-lg) { scroll-margin-top: -3.5rem; margin-top: 4.5rem; }
+}
+
+.exam-page .option {
+  position: relative;
+  align-items: start;
+  border-color: rgba($ink, .28);
+  @include hover { border-color: $ink; }
+
+  // Two-line answers stay level with their letter
+  > span:last-child { padding-block: .375rem; }
+
+  input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .option__key { transition: background-color .2s, color .2s; }
+
+  &:has(input:checked) { border-color: $ink; background: $peach; .option__key { background: $ink; color: $paper; } }
+  &:has(input:focus-visible) { outline: 3px solid $orange-deep; outline-offset: 3px; }
+  &:has(input:disabled) { opacity: .65; cursor: default; input { cursor: default; } }
+}
+
+// ---------- Course evaluation ----------
+.exam-part {
+  margin-top: 4.5rem;
+  padding-top: 2.5rem;
+  border-top: 2px solid $ink;
+  scroll-margin-top: -1.5rem;
+
+  > h2 { font-size: clamp(2rem, 3vw + 1rem, 3rem); }
+  > p { font-size: 1.125rem; }
+
+  @include from($bp-lg) { margin-top: 6rem; scroll-margin-top: -4rem; }
+}
+
+.exam-rate {
+  margin-top: 2.25rem;
+
+  .exam-q__text { font-size: 1.1875rem; }
+  .exam-q__options { grid-template-columns: repeat(2, minmax(0, 1fr)); @include from($bp-sm) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .option {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    padding: .5rem .625rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    &:has(input:checked) { background: $ink; color: $paper; }
+  }
+}
+
+.exam-note {
+  display: block;
+  margin-top: 2.25rem;
+
+  span { display: block; margin-bottom: .75rem; font-weight: 600; font-size: 1.1875rem; line-height: 1.38; }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 8.5rem;
+    padding: .875rem 1rem;
+    border: 2px solid rgba($ink, .5);
+    border-radius: $r-sm;
+    background: $card;
+    color: $ink;
+    font: 400 1.0625rem/1.5 $font-body;
+    resize: vertical;
+  }
+}
+
+// Tag on made-up evaluation questions; delete once the real ones are in
+.exam-example {
+  display: inline-block;
+  margin-left: .375rem;
+  padding: .125rem .5rem;
+  border-radius: 6px;
+  background: $peach;
+  font-size: .875rem;
+  font-style: normal;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+// ---------- Statement and buttons ----------
+.exam-attest {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: $r;
+  background: $cream;
+  cursor: pointer;
+  line-height: 1.5;
+
+  input { width: 1.75rem; height: 1.75rem; margin: 0; accent-color: $ink; cursor: pointer; }
+  @include from($bp-md) { padding: 1.75rem; }
+}
+
+.exam-actions {
+  display: grid;
+  gap: .75rem;
+  margin-top: 2rem;
+  @include from($bp-sm) { display: flex; flex-wrap: wrap; }
+}
+
+.exam-missing {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border-radius: $r-sm;
+  background: #FBE6E0;
+
+  &[hidden] { display: none; }
+  p { margin: 0; color: $alert; font-weight: 700; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    padding-inline: .75rem;
+    border: 1.5px solid $alert;
+    border-radius: 8px;
+    color: $ink;
+    font-weight: 600;
+    text-decoration: none;
+    @include hover { background: $alert; color: $card; }
+  }
+}
+
+.exam-dialog {
+  width: min(32rem, calc(100vw - 2.5rem));
+  padding: 1.75rem;
+  border: 0;
+  border-radius: $r;
+  background: $card;
+  color: $ink;
+
+  &::backdrop { background: rgba($ink, .72); }
+  h2 { font-size: clamp(1.875rem, 4vw + .75rem, 2.75rem); }
+  .btn { margin-top: .5rem; }
+  @include from($bp-md) { padding: 2.5rem; }
+}
+
+.exam-foot {
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid $line;
+  color: $muted;
+  font-size: 1rem;
+  p { margin: 0; }
+  a { color: $ink; }
+}
+
+@media print { .exam-rail, .exam-actions { display: none; } }

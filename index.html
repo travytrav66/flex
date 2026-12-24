@@ -99,7 +99,7 @@
                     <div class="hero__stage">
                         <span class="sticker sticker--a" aria-hidden="true">$0 upfront</span>
                         <span class="sticker sticker--b" aria-hidden="true">Instant cert ✦</span>
-                        <span class="sticker sticker--c" aria-hidden="true">State approved</span>
+                        <span class="sticker sticker--c" aria-hidden="true">State-approved</span>
 
                         <form class="ticket" id="finder" action="https://www.flextherapistceus.com/index_new3.php" method="get" data-reveal style="--i: 3">
                             <div class="ticket__head">
@@ -184,46 +184,122 @@
                 </div>
             </section>
 
-            <!-- ============ HOW IT WORKS ============ -->
-            <section class="section section--ink">
+            <!-- ============ HOW IT WORKS (interactive demo) ============ -->
+            <section class="section section--ink" id="how-it-works">
                 <div class="container">
                     <header class="section-head">
                         <p class="label label--orange" data-reveal>How it works</p>
                         <h2 class="section-head__title" data-reveal style="--i: 1">Licensed to certified in three moves.</h2>
+                        <p class="section-head__lede" data-reveal style="--i: 2">Try it right here. It takes about 20 seconds.</p>
                     </header>
 
-                    <ol class="moves">
-                        <li class="move" data-reveal style="--i: 1">
-                            <figure class="move__art">
-                                <picture>
-                                    <source srcset="images/steps/step-1-pick-course.webp" type="image/webp" />
-                                    <img src="images/steps/step-1-pick-course.png" alt="" width="333" height="325" loading="lazy" decoding="async" />
-                                </picture>
-                            </figure>
-                            <h3>Pick a course</h3>
-                            <p>Filter by license, state and topic. Every course shows its objectives, outline and credit hours up front.</p>
-                        </li>
-                        <li class="move" data-reveal style="--i: 2">
-                            <figure class="move__art">
-                                <picture>
-                                    <source srcset="images/steps/step-2-read-exam.webp" type="image/webp" />
-                                    <img src="images/steps/step-2-read-exam.png" alt="" width="348" height="330" loading="lazy" decoding="async" />
-                                </picture>
-                            </figure>
-                            <h3>Read, then take the exam</h3>
-                            <p>Go at your own pace, then take the exam online. Score 70% or higher to pass.</p>
-                        </li>
-                        <li class="move" data-reveal style="--i: 3">
-                            <figure class="move__art">
-                                <picture>
-                                    <source srcset="images/steps/step-3-certificate.webp" type="image/webp" />
-                                    <img src="images/steps/step-3-certificate.png" alt="" width="329" height="322" loading="lazy" decoding="async" />
-                                </picture>
-                            </figure>
-                            <h3>Grab your certificate</h3>
-                            <p>Pay for that course, or nothing if you're a member, and download your certificate instantly.</p>
-                        </li>
-                    </ol>
+                    <div class="demo" data-demo>
+                        <ol class="demo-rail" aria-label="Steps">
+                            <li>
+                                <button class="demo-step" type="button" data-goto="1" aria-current="step" aria-controls="demo-panel-1">
+                                    <span class="demo-step__num" aria-hidden="true">1</span>
+                                    <span class="demo-step__title">Pick a course</span>
+                                    <span class="demo-step__text">Filter by license, state and topic. Every course shows its objectives, outline and credit hours up front.</span>
+                                    <span class="demo-step__fact">$0 to start</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="demo-step" type="button" data-goto="2" aria-controls="demo-panel-2">
+                                    <span class="demo-step__num" aria-hidden="true">2</span>
+                                    <span class="demo-step__title">Read, then take the exam</span>
+                                    <span class="demo-step__text">Go at your own pace, then take the exam online.</span>
+                                    <span class="demo-step__fact">70% to pass</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="demo-step" type="button" data-goto="3" aria-controls="demo-panel-3">
+                                    <span class="demo-step__num" aria-hidden="true">3</span>
+                                    <span class="demo-step__title">Grab your certificate</span>
+                                    <span class="demo-step__text">Pay for that course, or nothing if you're a member, and download your certificate instantly.</span>
+                                    <span class="demo-step__fact">Instant certificate</span>
+                                </button>
+                            </li>
+                        </ol>
+
+                        <div class="demo-stage">
+                            <!-- Step 1 -->
+                            <div class="demo-panel" id="demo-panel-1" data-panel="1">
+                                <p class="demo-panel__kicker">Step 1 · $0 to start</p>
+                                <h3 class="demo-panel__title">Pick a course to try</h3>
+                                <fieldset class="demo-courses">
+                                    <legend class="visually-hidden">Courses</legend>
+                                    <label class="demo-choice">
+                                        <input type="radio" name="demo-course" value="Fall Prevention" checked />
+                                        <span class="demo-choice__mark" aria-hidden="true"></span>
+                                        <span class="demo-choice__body"><span class="demo-choice__name">Fall Prevention</span><span class="demo-choice__meta">Aging and geriatrics</span></span>
+                                    </label>
+                                    <label class="demo-choice">
+                                        <input type="radio" name="demo-course" value="Rotator Cuff Dysfunction" />
+                                        <span class="demo-choice__mark" aria-hidden="true"></span>
+                                        <span class="demo-choice__body"><span class="demo-choice__name">Rotator Cuff Dysfunction</span><span class="demo-choice__meta">Orthopedics</span></span>
+                                    </label>
+                                    <label class="demo-choice">
+                                        <input type="radio" name="demo-course" value="Blood Flow Restriction Training" />
+                                        <span class="demo-choice__mark" aria-hidden="true"></span>
+                                        <span class="demo-choice__body"><span class="demo-choice__name">Blood Flow Restriction Training</span><span class="demo-choice__meta">Orthopedics and sports</span></span>
+                                    </label>
+                                </fieldset>
+                                <p class="demo-panel__note">Reading the course and taking the exam are free.</p>
+                                <button class="btn btn--dark" type="button" data-next="2"><span>Start the exam</span></button>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="demo-panel" id="demo-panel-2" data-panel="2">
+                                <p class="demo-panel__kicker">Step 2 · Sample question</p>
+                                <h3 class="demo-panel__title">The Timed Up and Go (TUG) test is mainly used to assess what?</h3>
+                                <fieldset class="demo-courses" data-quiz>
+                                    <legend class="visually-hidden">Answers</legend>
+                                    <label class="demo-choice">
+                                        <input type="radio" name="demo-answer" value="a" />
+                                        <span class="demo-choice__mark" aria-hidden="true"></span>
+                                        <span class="demo-choice__body"><span class="demo-choice__name">Grip strength</span></span>
+                                    </label>
+                                    <label class="demo-choice">
+                                        <input type="radio" name="demo-answer" value="b" data-correct />
+                                        <span class="demo-choice__mark" aria-hidden="true"></span>
+                                        <span class="demo-choice__body"><span class="demo-choice__name">Functional mobility and fall risk</span></span>
+                                    </label>
+                                    <label class="demo-choice">
+                                        <input type="radio" name="demo-answer" value="c" />
+                                        <span class="demo-choice__mark" aria-hidden="true"></span>
+                                        <span class="demo-choice__body"><span class="demo-choice__name">Lung capacity</span></span>
+                                    </label>
+                                </fieldset>
+                                <p class="demo-feedback" data-feedback aria-live="polite"></p>
+                                <p class="demo-panel__note">On the real exam, score 70% or higher to pass. Nothing is charged until you do.</p>
+                                <button class="btn btn--dark" type="button" data-next="3" disabled><span>See my certificate</span></button>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="demo-panel" id="demo-panel-3" data-panel="3">
+                                <p class="demo-panel__kicker">Step 3 · Instant certificate</p>
+                                <div class="demo-cert">
+                                    <span class="demo-cert__k">Certificate of completion</span>
+                                    <span class="demo-cert__course" data-cert-course>Fall Prevention</span>
+                                    <span class="demo-cert__meta">Flex Therapist CEUs · <span data-cert-date>Today</span></span>
+                                    <span class="demo-stamp" aria-hidden="true">You<br />passed</span>
+                                </div>
+                                <ul class="demo-pay">
+                                    <li><strong>$9</strong> per credit hour, paid after you pass</li>
+                                    <li><strong>$0</strong> more with Unlimited</li>
+                                </ul>
+                                <button class="btn btn--link" type="button" data-next="1">Start over</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-cta">
+                        <p>That's the whole process. Ready to try a real course?</p>
+                        <div class="demo-cta__actions">
+                            <a href="/ceu-categories/free-ceus.php" class="btn btn--primary btn--lg"><span>Try a free course</span></a>
+                            <a href="/unlimited-ceus.php" class="btn btn--outline btn--lg"><span>Go unlimited · $99/yr</span></a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -437,5 +513,6 @@
         </footer>
 
         <script src="js/main.js" defer></script>
+        <script src="js/steps-demo.js" defer></script>
     </body>
 </html>
