@@ -39,7 +39,7 @@
 
                 <nav class="site-nav" id="site-nav" aria-label="Main">
                     <ul class="site-nav__list">
-                        <li><a href="/ceu-course-search.php">Courses</a></li>
+                        <li><a href="course-search.html">Courses</a></li>
                         <li><a href="/#pricing">Pricing</a></li>
                         <li><a href="/state-license-requirements.php">State rules</a></li>
                         <li><a href="/company-ceus.php">For teams</a></li>
@@ -56,12 +56,14 @@
             <section class="course-hero">
                 <div class="container course-hero__grid">
                     <div class="course-hero__copy">
-                        <p class="course-hero__back"><a href="/ceu-course-search.php">All courses</a></p>
+                        <p class="course-hero__back"><a href="course-search.html">All courses</a></p>
                         <h1 class="course-hero__title">Blood Flow Restriction (BFR) Training for Physical Therapy</h1>
                         <p class="hero__lede">Learn how to screen patients, set safe cuff pressure and build BFR into rehab. Practice as you go, then take the exam when you’re ready.</p>
                         <div class="hero__ctas">
                             <a href="#introduction" class="btn btn--primary btn--lg" data-resume><span>Start the course</span></a
-                            ><button type="button" class="btn btn--outline btn--lg" data-listen-start hidden><span>Listen instead</span></button>
+                            ><button type="button" class="btn btn--outline btn--lg" data-listen-start hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg><span>Listen instead</span>
+                            </button>
                         </div>
                         <p class="course-hero__resume" data-resume-note hidden></p>
                     </div>
@@ -84,9 +86,100 @@
                                 <dt>Course number</dt>
                                 <dd>03-2522</dd>
                             </div>
+                            <div>
+                                <dt>CE Broker</dt>
+                                <dd>We report your credits within 24 hours</dd>
+                            </div>
                         </dl>
                         <p class="ticket__foot"><a href="/state-license-requirements.php">Check your state’s rules</a></p>
                     </aside>
+                </div>
+            </section>
+            <section class="container prep" aria-label="Before you start">
+                <!-- js/approvals.js shows the answer in this box. data-approved-in lists the state ids that only accept certain courses and include this one: Delaware, Louisiana, West Virginia -->
+                <form class="prep__state" action="https://www.flextherapistceus.com/index_new3.php" method="get" data-approval data-approved-in="8 19 49">
+                    <h2>Does your board accept this course?</h2>
+                    <div class="prep__fields">
+                        <label class="field">
+                            <span class="field__label">I’m a</span>
+                            <select name="id" required>
+                                <option value="" disabled selected>License type</option>
+                                <option value="2">Physical Therapist</option>
+                                <option value="13">Physical Therapist Assistant</option>
+                                <option value="3">Occupational Therapist</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span class="field__label">Licensed in</span>
+                            <select name="state" required>
+                                <option value="" disabled selected>State</option>
+                                <option value="2">Alabama</option>
+                                <option value="1">Alaska</option>
+                                <option value="3">Arizona</option>
+                                <option value="4">Arkansas</option>
+                                <option value="5">California</option>
+                                <option value="6">Colorado</option>
+                                <option value="7">Connecticut</option>
+                                <option value="8">Delaware</option>
+                                <option value="9">District of Columbia</option>
+                                <option value="10">Florida</option>
+                                <option value="11">Georgia</option>
+                                <option value="12">Hawaii</option>
+                                <option value="13">Idaho</option>
+                                <option value="14">Illinois</option>
+                                <option value="15">Indiana</option>
+                                <option value="16">Iowa</option>
+                                <option value="17">Kansas</option>
+                                <option value="18">Kentucky</option>
+                                <option value="19">Louisiana</option>
+                                <option value="20">Maine</option>
+                                <option value="21">Maryland</option>
+                                <option value="22">Massachusetts</option>
+                                <option value="23">Michigan</option>
+                                <option value="24">Minnesota</option>
+                                <option value="25">Mississippi</option>
+                                <option value="26">Missouri</option>
+                                <option value="27">Montana</option>
+                                <option value="28">Nebraska</option>
+                                <option value="29">Nevada</option>
+                                <option value="30">New Hampshire</option>
+                                <option value="31">New Jersey</option>
+                                <option value="32">New Mexico</option>
+                                <option value="33">New York</option>
+                                <option value="34">North Carolina</option>
+                                <option value="35">North Dakota</option>
+                                <option value="36">Ohio</option>
+                                <option value="37">Oklahoma</option>
+                                <option value="38">Oregon</option>
+                                <option value="39">Pennsylvania</option>
+                                <option value="40">Rhode Island</option>
+                                <option value="41">South Carolina</option>
+                                <option value="42">South Dakota</option>
+                                <option value="43">Tennessee</option>
+                                <option value="44">Texas</option>
+                                <option value="52">US Virgin Islands</option>
+                                <option value="45">Utah</option>
+                                <option value="46">Vermont</option>
+                                <option value="47">Virginia</option>
+                                <option value="48">Washington</option>
+                                <option value="49">West Virginia</option>
+                                <option value="50">Wisconsin</option>
+                                <option value="51">Wyoming</option>
+                                <option value="66">Other</option>
+                            </select>
+                        </label>
+                        <button type="submit" class="btn btn--dark"><span>Check my state</span></button>
+                    </div>
+                    <div class="approval" data-approval-answer aria-live="polite"></div>
+                    <p class="prep__note">Results reflect our current understanding of each licensing agency. It’s your responsibility to verify acceptance with yours.</p>
+                </form>
+                <div class="prep__worksheet">
+                    <h2>Study on paper or offline</h2>
+                    <p>Mark your answers on the worksheet as you read so you’re ready for the exam.</p>
+                    <div class="prep__links">
+                        <a class="btn btn--dark" href="worksheet/flex-bfr-worksheet.pdf" target="_blank" rel="noopener"><span>View the worksheet</span><span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+                        <a class="btn btn--outline" href="pdf/flex-bfr-course-textbook.pdf" target="_blank" rel="noopener"><span>View the course PDF</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                    </div>
                 </div>
             </section>
             <section class="objectives">
@@ -286,7 +379,14 @@
                                 in sports medicine, physical therapy, and strength and conditioning fields worldwide.
                             </p>
                             <figure class="photo">
-                                <img src="images/bfr/bfr-equipment-clinic.svg" alt="Placeholder: Modern BFR cuffs and pump in a clinic" width="1600" height="800" loading="lazy" decoding="async" />
+                                <img
+                                    src="images/bfr/bfr-equipment-clinic.jpg"
+                                    alt="Therapist guiding a seated patient through a light knee extension with a cuff on the thigh"
+                                    width="1400"
+                                    height="933"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </figure>
                             <p>
                                 In the 2010s, BFR training gained widespread attention in Western countries, with professional sports teams, military rehabilitation programs, and leading physical therapy clinics adopting
@@ -321,16 +421,16 @@
                                 reliable than pneumatic cuffs. Despite this, elastic bands can still be an excellent choice for individuals looking for a more accessible and cost-effective option for BFR training,
                                 especially in outpatient or home settings.
                             </p>
-                            <figure class="photo photo--pair">
-                                <img src="images/bfr/pneumatic-cuff.svg" alt="Placeholder: Pneumatic cuff with pressure pump" width="1200" height="900" loading="lazy" decoding="async" /><img
-                                    src="images/bfr/elastic-bands.svg"
-                                    alt="Placeholder: Elastic BFR bands"
-                                    width="1200"
-                                    height="900"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </figure>
+                            <div class="photo photo--pair">
+                                <figure>
+                                    <img src="images/bfr/pneumatic-cuff.jpg" alt="Two BFR cuffs beside a hand pump with a pressure gauge" width="1109" height="832" loading="lazy" decoding="async" />
+                                    <figcaption>Pneumatic cuffs with hand pump</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/bfr/elastic-bands.jpg" alt="Two elastic BFR bands on a table" width="1168" height="876" loading="lazy" decoding="async" />
+                                    <figcaption>Elastic bands</figcaption>
+                                </figure>
+                            </div>
                             <h4>Features of BFR Cuffs</h4>
                             <p>
                                 Key features of BFR cuffs include their adjustable pressure ranges and the ability to calibrate them to meet individual needs. Pressure calibration is typically achieved by measuring the
@@ -456,7 +556,14 @@
                                 enhancing muscle protein synthesis.
                             </p>
                             <figure class="photo">
-                                <img src="images/bfr/low-load-exercise.svg" alt="Placeholder: PT guiding a patient through a light exercise with a cuff on" width="1600" height="800" loading="lazy" decoding="async" />
+                                <img
+                                    src="images/bfr/low-load-exercise.jpg"
+                                    alt="Therapist guiding a patient through a light arm curl with a cuff on the upper arm"
+                                    width="1248"
+                                    height="832"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </figure>
                             <p>
                                 For patients recovering from injuries or surgery, BFR offers a safe and effective way to maintain muscle mass and strength despite physical limitations. Key applications include
@@ -676,7 +783,7 @@
                                 further triggers the release of growth factors such as vascular endothelial growth factor (VEGF) and insulin-like growth factor (IGF-1), which contribute to muscle growth and repair. These
                                 growth factors, combined with the mechanical tension produced by muscle contraction, create an optimal environment for the hypertrophy of fast-twitch fibers.
                             </p>
-                            <figure class="photo">
+                            <figure class="photo" hidden>
                                 <img src="images/bfr/leg-extension.svg" alt="Placeholder: Patient working through a light leg extension set" width="1600" height="800" loading="lazy" decoding="async" />
                             </figure>
                             <p>
@@ -803,16 +910,16 @@
                                 muscle hypertrophy at lower mechanical loads, making it particularly valuable for individuals who are unable to perform high-load resistance exercises due to injury, deconditioning, or
                                 other limitations.
                             </p>
-                            <figure class="photo photo--pair">
-                                <img src="images/bfr/light-load-bfr.svg" alt="Placeholder: Light load with a BFR cuff" width="1200" height="900" loading="lazy" decoding="async" /><img
-                                    src="images/bfr/heavy-barbell.svg"
-                                    alt="Placeholder: Heavy traditional strength training"
-                                    width="1200"
-                                    height="900"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </figure>
+                            <div class="photo photo--pair">
+                                <figure>
+                                    <img src="images/bfr/light-load-bfr.jpg" alt="Light leg extension with a cuff on the thigh" width="1109" height="832" loading="lazy" decoding="async" />
+                                    <figcaption>Light load with a cuff</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/bfr/heavy-barbell.jpg" alt="Heavy barbell squat without a cuff" width="1168" height="876" loading="lazy" decoding="async" />
+                                    <figcaption>Heavy load without one</figcaption>
+                                </figure>
+                            </div>
                             <h5>Muscle Activation Patterns</h5>
                             <p>
                                 One of the most notable differences between BFR and traditional high-load resistance training is the recruitment of muscle fibers. High-load resistance training, especially with heavy
@@ -956,7 +1063,7 @@
                                 flow restriction accordingly.
                             </p>
                             <figure class="photo">
-                                <img src="images/bfr/blood-pressure-check.svg" alt="Placeholder: PT checking a patient’s blood pressure" width="1600" height="800" loading="lazy" decoding="async" />
+                                <img src="images/bfr/blood-pressure-check.jpg" alt="Therapist checking a patient’s blood pressure" width="1248" height="832" loading="lazy" decoding="async" />
                             </figure>
                             <h4>Effects on Venous Return</h4>
                             <p>
@@ -1190,7 +1297,9 @@
                                 interventions may also contribute to better long-term functional mobility in post-TKA patients.<sup><a href="#ref-26" aria-label="Reference 26">26</a></sup> Current research indicates that
                                 BFR training may benefit both pre-operative and post-operative phases of TKA recovery, enhancing mobility and functional independence, particularly in elderly populations.
                             </p>
-                            <figure class="photo"><img src="images/bfr/post-op-knee.svg" alt="Placeholder: Early rehab after knee surgery" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo">
+                                <img src="images/bfr/post-op-knee.jpg" alt="Therapist helping a patient tighten the quadriceps early after knee surgery" width="1248" height="832" loading="lazy" decoding="async" />
+                            </figure>
                             <h4>Chronic Conditions</h4>
                             <p>BFR training is also being explored as a therapeutic intervention for chronic musculoskeletal conditions such as osteoarthritis and sarcopenia.</p>
                             <p>
@@ -1275,7 +1384,7 @@
                                 performance. Over time, these adaptations contribute to more efficient oxygen transport and utilization, making BFR an effective tool for endurance-based sports.
                             </p>
                             <figure class="photo">
-                                <img src="images/bfr/cycling-bfr.svg" alt="Placeholder: Athlete on a stationary bike with thigh cuffs" width="1600" height="800" loading="lazy" decoding="async" />
+                                <img src="images/bfr/cycling-bfr.jpg" alt="Man cycling on a stationary bike with thigh cuffs" width="1248" height="832" loading="lazy" decoding="async" />
                             </figure>
                             <p>
                                 For anaerobic training, BFR can be incorporated into sprinting, high-intensity interval training (HIIT), and plyometric exercises to enhance power output and metabolic conditioning. Short
@@ -1413,8 +1522,8 @@
                                 In addition, PTs should provide comprehensive education to participants regarding the physiological mechanisms, potential risks, and expected outcomes of BFR training. Each treatment
                                 session, PTs should ensure that informed consent is obtained, emphasizing the voluntary nature of participation and the right to withdraw at any time without consequence.
                             </p>
-                            <figure class="photo">
-                                <img src="images/bfr/screening-conversation.svg" alt="Placeholder: PT reviewing medical history with a patient" width="1600" height="800" loading="lazy" decoding="async" />
+                            <figure class="photo photo--tall">
+                                <img src="images/bfr/screening-conversation.jpg" alt="Therapist going over medical history with an older patient" width="880" height="1168" loading="lazy" decoding="async" />
                             </figure>
                             <p>
                                 By adhering to these evidence-based guidelines and considering individual health profiles, BFR training can be safely integrated into rehabilitation and performance enhancement programs,
@@ -1543,7 +1652,9 @@
                                 before transitioning to standing activities. The Sit-to-Stand Test, whether performed for 30 seconds or using a five-repetition format, provides further insight into lower extremity
                                 endurance and strength. Patients scoring below age-matched norms may be ideal candidates for BFR, as the technique can facilitate muscle activation without excessive joint loading.
                             </p>
-                            <figure class="photo"><img src="images/bfr/sit-to-stand.svg" alt="Placeholder: Patient doing a sit-to-stand test" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo">
+                                <img src="images/bfr/sit-to-stand.jpg" alt="Therapist timing an older patient standing up from a chair" width="1168" height="779" loading="lazy" decoding="async" />
+                            </figure>
                             <p>
                                 For more dynamic assessments, the Y-Balance Test (YBT) or Star Excursion Balance Test (SEBT) can help identify asymmetries in strength, flexibility, and neuromuscular control. These tests
                                 are particularly useful for athletes and post-surgical patients returning to weight-bearing activities, as BFR can assist in restoring strength deficits before progressing to full-load
@@ -1865,11 +1976,11 @@
                                 compromise circulation or compress nerves.
                             </p>
                             <figure class="photo photo--pair">
-                                <img src="images/bfr/cuff-upper-arm.svg" alt="Placeholder: Cuff placed high on the upper arm" width="1200" height="900" loading="lazy" decoding="async" /><img
-                                    src="images/bfr/cuff-upper-thigh.svg"
-                                    alt="Placeholder: Cuff placed at the top of the thigh"
-                                    width="1200"
-                                    height="900"
+                                <img src="images/bfr/cuff-upper-arm.jpg" alt="Cuff on a patient’s upper arm" width="805" height="604" loading="lazy" decoding="async" /><img
+                                    src="images/bfr/cuff-upper-thigh.jpg"
+                                    alt="Cuff on a patient’s thigh"
+                                    width="891"
+                                    height="668"
                                     loading="lazy"
                                     decoding="async"
                                 />
@@ -2147,7 +2258,9 @@
                                 For lower body training, BFR is frequently used for bodyweight or light-weight squats, leg presses, knee extensions, hamstring curls, and calf raises. These movements help stimulate
                                 quadriceps, hamstrings, and calf muscles while allowing patients to perform strengthening exercises at an intensity that would typically be too light for hypertrophy without BFR.
                             </p>
-                            <figure class="photo"><img src="images/bfr/leg-press.svg" alt="Placeholder: Patient on a leg press with a light load" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo" hidden>
+                                <img src="images/bfr/leg-press.svg" alt="Placeholder: Patient on a leg press with a light load" width="1600" height="800" loading="lazy" decoding="async" />
+                            </figure>
                             <p>
                                 When selecting exercises, it is important to prioritize movements that can be safely performed under restricted blood flow while ensuring that the target muscle group is effectively
                                 engaged. Multi-joint exercises such as squats and presses can be incorporated but may require lower pressures or modified rep schemes to account for the greater systemic demand.
@@ -2218,7 +2331,7 @@
                                 applied.
                             </p>
                             <figure class="photo">
-                                <img src="images/bfr/treadmill-walking.svg" alt="Placeholder: Older adult walking on a treadmill with thigh cuffs" width="1600" height="800" loading="lazy" decoding="async" />
+                                <img src="images/bfr/treadmill-walking.jpg" alt="Older man walking on a treadmill with thigh cuffs while a therapist watches" width="1248" height="832" loading="lazy" decoding="async" />
                             </figure>
                             <p>This structure ensures that the hypoxic and metabolic stress stimulus is applied intermittently, allowing for both adaptation and proper circulation management.</p>
                             <h5>Physiological Adaptations and Benefits</h5>
@@ -2410,7 +2523,9 @@
                                 control and functional mobility. This exercise is particularly beneficial for patients with hemiparesis, as it encourages symmetrical weight distribution and reinforces proper movement
                                 sequencing.
                             </p>
-                            <figure class="photo"><img src="images/bfr/gait-training.svg" alt="Placeholder: Gait training with body weight support" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo">
+                                <img src="images/bfr/gait-training.jpg" alt="Therapist guiding a patient’s leg during gait training with body weight support" width="1248" height="832" loading="lazy" decoding="async" />
+                            </figure>
                             <p>
                                 For more advanced rehabilitation, assisted gait training with BFR can be implemented to enhance stepping mechanics, limb loading, and endurance. Stroke patients often struggle with
                                 asymmetric weight distribution during walking, favoring their uninvolved limb while avoiding full weight acceptance on the affected side. By applying BFR during overground walking,
@@ -2502,7 +2617,9 @@
                                 prolonged high-intensity training is not feasible. Additionally, BFR-assisted stair climbing can be incorporated as a progression to further challenge lower limb strength and coordination
                                 while maintaining joint safety.
                             </p>
-                            <figure class="photo"><img src="images/bfr/step-ups.svg" alt="Placeholder: Patient doing step-ups with a cuff on" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo photo--tall">
+                                <img src="images/bfr/step-ups.jpg" alt="Woman stepping onto a low box with a cuff on her thigh" width="880" height="1168" loading="lazy" decoding="async" />
+                            </figure>
                             <p>
                                 For athletes rehabilitating from tendon injuries, such as Achilles tendinopathy, patellar tendinopathy, or rotator cuff tendinopathy, BFR can be integrated into low-load plyometric drills
                                 to facilitate the gradual reintroduction of impact forces while preserving muscle mass and tendon integrity. Exercises such as low-intensity pogo hops, bilateral bounding, and submaximal
@@ -2696,7 +2813,9 @@
                                 This section will provide case study examples of implementing BFR into clinical practice. By analyzing these cases, physical therapists can gain insight into how BFR can be integrated into
                                 rehabilitation programs to improve patient outcomes while minimizing the risk of joint stress and overexertion.
                             </p>
-                            <figure class="photo"><img src="images/bfr/case-discussion.svg" alt="Placeholder: PT and patient talking through a plan" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo photo--tall">
+                                <img src="images/bfr/case-discussion.jpg" alt="Therapist going over a plan on a tablet with a patient" width="880" height="1168" loading="lazy" decoding="async" />
+                            </figure>
                             <section class="case" id="case-study-1" data-topic>
                                 <h3 class="case__title">Case Study 1: ACL reconstruction</h3>
                                 <p>
@@ -3156,7 +3275,9 @@
                                 Additionally, the integration of real-time biofeedback in BFR systems enables clinicians to monitor hemodynamic responses and adjust protocols accordingly, optimizing patient outcomes. As
                                 technology continues to evolve, these innovations are expected to further refine BFR applications, making it a more widely accessible and effective tool in physical therapy.
                             </p>
-                            <figure class="photo"><img src="images/bfr/wearable-bfr.svg" alt="Placeholder: Wearable BFR system used at home" width="1600" height="800" loading="lazy" decoding="async" /></figure>
+                            <figure class="photo photo--tall">
+                                <img src="images/bfr/wearable-bfr.jpg" alt="Older woman doing a seated leg raise at home with a cuff on her thigh" width="880" height="1168" loading="lazy" decoding="async" />
+                            </figure>
                             <h3 id="call-to-action" data-topic>Call to Action</h3>
                             <p>
                                 BFR training is a clinically validated intervention that enhances muscle strength, hypertrophy, and endurance while utilizing significantly lower loads than traditional resistance
@@ -3494,8 +3615,109 @@
                         </li>
                     </ul>
                     <p class="related__all">
-                        <a href="/ceu-course-search.php" class="btn btn--dark"><span>See all courses</span></a>
+                        <a href="course-search.html" class="btn btn--dark"><span>See all courses</span></a>
                     </p>
+                </div>
+            </section>
+            <section class="course-details" aria-labelledby="course-details-title">
+                <div class="container course-details__grid">
+                    <h2 id="course-details-title">Course details</h2>
+                    <dl>
+                        <div>
+                            <dt>Timed outline</dt>
+                            <dd>
+                                <details class="timed">
+                                    <summary>240 minutes (4 hours)</summary>
+                                    <ol>
+                                        <li>
+                                            <p><span>Introduction</span><span>5 min</span></p>
+                                        </li>
+                                        <li>
+                                            <p><span>Section 1: Introduction to BFR Training</span><span>15 min</span></p>
+                                            <ul>
+                                                <li><span>Section 1 key words</span><span>2 min</span></li>
+                                                <li><span>Section 1 summary</span><span>3 min</span></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <p><span>Section 2: Physiology and Mechanisms of Action</span><span>35 min</span></p>
+                                            <ul>
+                                                <li><span>Section 2 key words</span><span>3 min</span></li>
+                                                <li><span>Section 2 summary</span><span>4 min</span></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <p><span>Section 3: Evidence-Based Applications</span><span>35 min</span></p>
+                                            <ul>
+                                                <li><span>Section 3 key words</span><span>3 min</span></li>
+                                                <li><span>Section 3 summary</span><span>4 min</span></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <p><span>Section 4: Practical Implementation</span><span>35 min</span></p>
+                                            <ul>
+                                                <li><span>Section 4 key words</span><span>3 min</span></li>
+                                                <li><span>Section 4 summary</span><span>4 min</span></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <p><span>Section 5: Case Studies</span><span>60 min</span></p>
+                                            <ul>
+                                                <li><span>Case study 1</span><span>5 min</span></li>
+                                                <li><span>Reflection questions</span><span>2 min</span></li>
+                                                <li><span>Responses</span><span>3 min</span></li>
+                                                <li><span>Case study 2</span><span>5 min</span></li>
+                                                <li><span>Reflection questions</span><span>2 min</span></li>
+                                                <li><span>Responses</span><span>3 min</span></li>
+                                                <li><span>Case study 3</span><span>5 min</span></li>
+                                                <li><span>Reflection questions</span><span>2 min</span></li>
+                                                <li><span>Responses</span><span>3 min</span></li>
+                                                <li><span>Case study 4</span><span>5 min</span></li>
+                                                <li><span>Reflection questions</span><span>2 min</span></li>
+                                                <li><span>Responses</span><span>3 min</span></li>
+                                                <li><span>Section 5 summary</span><span>5 min</span></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <p><span>Section 6: Summary and Future Directions</span><span>10 min</span></p>
+                                            <ul>
+                                                <li><span>Section 6 key words</span><span>2 min</span></li>
+                                                <li><span>Section 6 summary</span><span>3 min</span></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <p><span>Conclusion</span><span>4 min</span></p>
+                                        </li>
+                                        <li>
+                                            <p><span>References</span><span>2 min</span></p>
+                                        </li>
+                                    </ol>
+                                </details>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Course date</dt>
+                            <dd><time datetime="2025-05-14">May 14, 2025</time></dd>
+                        </div>
+                        <div>
+                            <dt>Conflict of interest</dt>
+                            <dd>No conflict of interest or relevant financial relationship was identified for this learning activity for individuals in a position to control content.</dd>
+                        </div>
+                        <div>
+                            <dt>Accommodations</dt>
+                            <dd>
+                                If you need ADA or other special needs accommodations, email <a href="mailto:support@flextherapistceus.com">support@flextherapistceus.com</a> or call
+                                <a href="tel:+18004139636">1-800-413-9636</a> so we can make arrangements.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Content license</dt>
+                            <dd>
+                                Free for personal use. You may not modify or redistribute it, and commercial use needs an agreement. For licensing, email
+                                <a href="mailto:legal@edcompassedu.com">legal@edcompassedu.com</a>.
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
             </section>
         </main>
@@ -3509,7 +3731,7 @@
                     <div>
                         <h3 class="site-footer__heading">Courses</h3>
                         <ul>
-                            <li><a href="/ceu-course-search.php">All courses</a></li>
+                            <li><a href="course-search.html">All courses</a></li>
                             <li><a href="/ceu-categories/free-ceus.php">Free courses</a></li>
                             <li><a href="/unlimited-ceus.php">Unlimited CEUs</a></li>
                             <li><a href="/company-ceus.php">Company plans</a></li>
@@ -3535,7 +3757,7 @@
                 </div>
 
                 <div class="site-footer__legal">
-                    <p>© 2026 EdCompass, LLC · 2093 Philadelphia Pike #3733, Claymont, DE 19703</p>
+                    <p>© 2027 EdCompass, LLC · 2093 Philadelphia Pike #3733, Claymont, DE 19703</p>
                     <ul>
                         <li><a href="/about-us.php">About</a></li>
                         <li><a href="/privacy-policy.php">Privacy</a></li>
@@ -3565,5 +3787,6 @@
         <div class="tip" id="term-tip" role="tooltip" hidden></div>
         <script src="js/main.js" defer></script>
         <script src="js/course.js" defer></script>
+        <script src="js/approvals.js" defer></script>
     </body>
 </html>

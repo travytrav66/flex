@@ -40,6 +40,8 @@ $measure:    42rem;
 
   &__resume { margin: 1.25rem 0 0; color: $muted; }
 
+  .btn svg { flex: none; width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
   @include from($bp-lg) {
     padding-block: 4.5rem 5.5rem;
     &__grid { grid-template-columns: minmax(0, 1fr) 22rem; align-items: center; gap: 5rem; }
@@ -67,6 +69,57 @@ $measure:    42rem;
     padding-block: 4.5rem;
     &__grid { grid-template-columns: 17rem minmax(0, 1fr); gap: 4rem; }
   }
+}
+
+// ---------- State lookup and worksheet ----------
+.prep {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 3.5rem;
+
+  h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 1vw + 1.2rem, 1.875rem); line-height: 1.05; }
+
+  &__state { @include panel($card); box-shadow: $shadow; }
+  &__worksheet {
+    @include panel($peach);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    p { margin-bottom: 1.5rem; }
+  }
+
+  &__links { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: auto; }
+
+  &__fields {
+    display: grid;
+    gap: .875rem;
+    .field { margin: 0; }
+    .btn { min-height: 52px; }
+    @include from($bp-md) { grid-template-columns: 1fr 1fr auto; align-items: end; }
+    @include from($bp-lg) { grid-template-columns: 1fr 1fr; .btn { justify-self: start; } }
+  }
+  &__note { margin: 1rem 0 0; font-size: 1rem; line-height: 1.45; color: $muted; }
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    gap: 1.5rem;
+    padding-bottom: 5.5rem;
+    // The two cards match in height until the answer makes the first one taller. Then each fits its own content
+    &:has(.approval:not(:empty)) { align-items: start; }
+  }
+}
+
+.approval {
+  margin-top: 1rem;
+  padding: 1rem 1.125rem;
+  border-radius: $r-sm;
+  background: $peach;
+
+  &--yes { background: $right-bg; }
+  &:empty { display: none; }
+
+  strong { font: 700 1.25rem/1.2 $font-display; letter-spacing: -0.02em; }
+  p { margin: .375rem 0 0; font-size: 1.0625rem; line-height: 1.45; }
 }
 
 // ---------- Layout ----------
@@ -189,6 +242,7 @@ $measure:    42rem;
     align-self: start;
     margin: 0;
     max-height: calc(100vh - 3rem);
+    overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
     background: none;
@@ -412,6 +466,10 @@ $measure:    42rem;
   img { width: 100%; height: auto; border-radius: $r; object-fit: cover; }
 
   &--pair { @include from($bp-sm) { grid-template-columns: repeat(2, 1fr); } }
+  &--tall img { max-width: 26rem; }
+  figure { margin: 0; }
+  figcaption { margin-top: .625rem; font-size: 1rem; line-height: 1.4; color: $muted; }
+  &[hidden] { display: none; } // spots still waiting for a photo
 
   @include from($bp-lg) { margin-block: 3rem; }
 }
@@ -639,6 +697,37 @@ $measure:    42rem;
     i { grid-area: 1 / 2 / span 2; font-style: normal; font-size: 1.5rem; }
   }
   &__all { margin: 2rem 0 0; }
+}
+
+// ---------- Course details (accreditation information) ----------
+.course-details {
+  padding-block: 3rem;
+  background: $cream;
+
+  &__grid { display: grid; gap: 1.5rem; }
+  h2 { margin: 0; font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
+
+  dl { margin: 0; border-top: 2px solid $ink; }
+  dl > div { display: grid; gap: .25rem 2rem; padding-block: 1rem; border-bottom: 1px solid rgba($ink, .18); }
+  dt { font-weight: 700; }
+  dd { min-width: 0; max-width: $measure; margin: 0; a { overflow-wrap: anywhere; } }
+
+  @include from($bp-md) { dl > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+  @include from($bp-lg) {
+    padding-block: 4.5rem;
+    &__grid { grid-template-columns: 17rem minmax(0, 1fr); gap: 4rem; }
+  }
+}
+
+.timed {
+  summary { padding-block: .5rem; margin-block: -.5rem; cursor: pointer; }
+
+  ol { margin-top: 1rem; }
+  ol > li { padding-block: .5rem; border-top: 1px solid rgba($ink, .12); }
+  p, ul li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; }
+  p { font-weight: 600; }
+  ul { padding-left: 1.25rem; font-size: 1rem; color: mix($ink, $muted, 45%); }
+  span + span { flex: none; font-variant-numeric: tabular-nums; }
 }
 
 // ---------- Audio player ----------

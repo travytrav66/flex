@@ -84,8 +84,89 @@
       if (license.value === 'other') {
         e.preventDefault();
         window.location.href = 'https://www.flextherapistceus.com/other-license-types.php';
+        return;
       }
+      // The course search page starts from these answers (js/course-search.js)
+      try { localStorage.setItem('flex-finder', JSON.stringify({ profession: license.value, state: state.value })); } catch (err) { /* not remembered */ }
     });
+  }
+
+  // ---- How it works: draw the path, then pop in each graphic as the line reaches it ----
+  // Arrival points are measured from the drawing itself, so the art can be moved freely.
+  // Without JS, or with reduced motion, the finished drawing just shows.
+  var pathArt = document.querySelector('.how-path');
+  if (pathArt && !reduceMotion && 'IntersectionObserver' in window) {
+    var LINE_SPEED = 480;    // drawing units per second
+    var TANGLE_SPEED = 1000; // the tangle (PsychCE) is one long scribble, so it goes faster
+    var DASH = 9;            // matches stroke-dasharray in _how-path.scss
+
+    var strokes = [];
+    var drawTime = 0;
+    pathArt.querySelectorAll('.how-path__tangle, .how-path__line').forEach(function (el) {
+      var dashed = el.classList.contains('how-path__line');
+      var length = el.getTotalLength();
+      var time = length / (dashed ? LINE_SPEED : TANGLE_SPEED);
+      strokes.push({ el: el, dashed: dashed, length: length, start: drawTime, time: time });
+      drawTime += time;
+    });
+
+    // Second at which the line first touches a graphic's sheet
+    var arrival = function (item) {
+      if (item.classList.contains('how-path__item--start')) return 0;
+      var sheet = item.querySelector('.how-path__sheet');
+      if (!sheet) return drawTime; // the arrowhead
+      var toLocal = item.parentNode.transform.baseVal.consolidate().matrix.inverse();
+      var x = sheet.x.baseVal.value, y = sheet.y.baseVal.value;
+      var w = sheet.width.baseVal.value, h = sheet.height.baseVal.value;
+      for (var i = 0; i < strokes.length; i++) {
+        if (!strokes[i].dashed) continue;
+        for (var d = 0; d <= strokes[i].length; d += 2) {
+          var p = strokes[i].el.getPointAtLength(d).matrixTransform(toLocal);
+          if (p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h) {
+            return strokes[i].start + d / LINE_SPEED;
+          }
+        }
+      }
+      return drawTime;
+    };
+    var pieces = Array.prototype.map.call(pathArt.querySelectorAll('.how-path__item'), function (el) {
+      return { el: el, at: arrival(el) };
+    });
+
+    // Show only the first `drawn` units of a stroke, keeping its dashes in place
+    var drawStroke = function (s, drawn) {
+      s.el.style.visibility = drawn > 0 ? 'visible' : 'hidden';
+      if (drawn >= s.length) { s.el.style.strokeDasharray = ''; return; }
+      var dashes = [];
+      if (s.dashed) {
+        while (drawn > DASH * 2) { dashes.push(DASH, DASH); drawn -= DASH * 2; }
+        drawn = Math.min(drawn, DASH);
+      }
+      dashes.push(drawn, s.length + 1);
+      s.el.style.strokeDasharray = dashes.join(' ');
+    };
+    var drawAt = function (t) {
+      strokes.forEach(function (s) { drawStroke(s, Math.max(0, t - s.start) / s.time * s.length); });
+      pieces.forEach(function (p) { if (t >= p.at) p.el.classList.add('is-on'); });
+    };
+
+    pathArt.classList.add('is-animated');
+    drawAt(-1);
+
+    // Wait until most of the drawing is on screen, so the beginning isn't missed
+    var pathObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      pathObserver.disconnect();
+      var began = null;
+      var frame = function (now) {
+        if (began === null) began = now;
+        var t = (now - began) / 1000;
+        drawAt(t);
+        if (t < drawTime) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }, { threshold: 0.6 });
+    pathObserver.observe(pathArt);
   }
 
   // ---- Savings calculator ----

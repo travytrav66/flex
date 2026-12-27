@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Online CEU Courses for PTs, PTAs and OTs | Flex Therapist CEUs</title>
+        <meta name="description" content="Browse every online CEU course for physical therapists, PTAs and occupational therapists. Filter by license, state, topic and hours. Pay only after you pass." />
+        <meta name="theme-color" content="#1A1714" />
+        <link rel="canonical" href="https://www.flextherapistceus.com/ceu-course-search.php" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Flex Therapist CEUs" />
+        <meta property="og:title" content="Online CEU courses" />
+        <meta property="og:description" content="Filter by license, state, topic and hours. Pay only after you pass." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="css/main.css" />
+        <link rel="stylesheet" href="css/course-search.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <div class="promo-bar">
+            <p>
+                9-minute State of PT survey: win a lifetime membership. <a href="https://www.surveymonkey.com/r/8RZZLGP?src=site">Take it</a>
+                <span class="promo-bar__fine">Ends Dec 31 · <a href="/survey-rules">Rules</a></span>
+            </p>
+        </div>
+
+        <header class="site-header">
+            <div class="site-header__pill">
+                <a href="/" class="site-header__logo">
+                    <img class="site-header__logo-dark" src="images/logo-flex-dark.png" alt="Flex Therapist CEUs" width="600" height="202" />
+                    <img class="site-header__logo-light" src="https://www.flextherapistceus.com/images/logo-flex.png" alt="" width="174" height="61" />
+                </a>
+
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <span class="nav-toggle__bar"></span>
+                    <span class="visually-hidden">Menu</span>
+                </button>
+
+                <nav class="site-nav" id="site-nav" aria-label="Main">
+                    <ul class="site-nav__list">
+                        <li><a href="course-search.html">Courses</a></li>
+                        <li><a href="/#pricing">Pricing</a></li>
+                        <li><a href="/state-license-requirements.php">State rules</a></li>
+                        <li><a href="/company-ceus.php">For teams</a></li>
+                    </ul>
+                    <div class="site-nav__actions">
+                        <a href="/account-login.php" class="btn btn--quiet">Log in</a>
+                        <a href="/unlimited-ceus.php" class="btn btn--primary"><span>Go unlimited</span></a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            <!-- Same address and field names as the PHP page. js/course-search.js filters the list below without reloading -->
+            <form id="course-filters" action="https://www.flextherapistceus.com/ceu-course-search.php" method="get" role="search">
+                <section class="catalog-head">
+                    <div class="container catalog-head__grid">
+                        <div>
+                            <h1 class="catalog-head__title">Online courses</h1>
+                            <p class="catalog-head__totals">90 courses, 202 credit hours</p>
+                        </div>
+                        <div class="search-box">
+                            <label class="visually-hidden" for="course-q">Search courses</label>
+                            <input type="search" id="course-q" name="q" placeholder="Search courses" autocomplete="off" enterkeyhint="search" />
+                            <button type="submit" aria-label="Search">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container catalog">
+                    <div class="catalog__grid">
+                        <div class="catalog__side">
+                            <div class="filters" id="filters">
+                                <button type="button" class="filters__toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+                                    Filter courses <span class="filters__badge" id="filters-badge" hidden></span>
+                                </button>
+                                <div class="filters__panel" id="filters-panel">
+                                    <h2 class="filters__title">Filter courses</h2>
+                                    <label class="field">
+                                        <span class="field__label">I’m a</span>
+                                        <select name="profession">
+                                            <option value="">Any license</option>
+                                            <option value="2">Physical Therapist</option>
+                                            <option value="13">Physical Therapist Assistant</option>
+                                            <option value="3">Occupational Therapist</option>
+                                        </select>
+                                    </label>
+                                    <label class="field">
+                                        <span class="field__label">Practicing in</span>
+                                        <select name="state">
+                                            <option value="">Any state</option>
+                                            <option value="2">Alabama</option>
+                                            <option value="1">Alaska</option>
+                                            <option value="3">Arizona</option>
+                                            <option value="4">Arkansas</option>
+                                            <option value="5">California</option>
+                                            <option value="6">Colorado</option>
+                                            <option value="7">Connecticut</option>
+                                            <option value="8">Delaware</option>
+                                            <option value="9">District of Columbia</option>
+                                            <option value="10">Florida</option>
+                                            <option value="11">Georgia</option>
+                                            <option value="12">Hawaii</option>
+                                            <option value="13">Idaho</option>
+                                            <option value="14">Illinois</option>
+                                            <option value="15">Indiana</option>
+                                            <option value="16">Iowa</option>
+                                            <option value="17">Kansas</option>
+                                            <option value="18">Kentucky</option>
+                                            <option value="19">Louisiana</option>
+                                            <option value="20">Maine</option>
+                                            <option value="21">Maryland</option>
+                                            <option value="22">Massachusetts</option>
+                                            <option value="23">Michigan</option>
+                                            <option value="24">Minnesota</option>
+                                            <option value="25">Mississippi</option>
+                                            <option value="26">Missouri</option>
+                                            <option value="27">Montana</option>
+                                            <option value="28">Nebraska</option>
+                                            <option value="29">Nevada</option>
+                                            <option value="30">New Hampshire</option>
+                                            <option value="31">New Jersey</option>
+                                            <option value="32">New Mexico</option>
+                                            <option value="33">New York</option>
+                                            <option value="34">North Carolina</option>
+                                            <option value="35">North Dakota</option>
+                                            <option value="36">Ohio</option>
+                                            <option value="37">Oklahoma</option>
+                                            <option value="38">Oregon</option>
+                                            <option value="39">Pennsylvania</option>
+                                            <option value="40">Rhode Island</option>
+                                            <option value="41">South Carolina</option>
+                                            <option value="42">South Dakota</option>
+                                            <option value="43">Tennessee</option>
+                                            <option value="44">Texas</option>
+                                            <option value="52">US Virgin Islands</option>
+                                            <option value="45">Utah</option>
+                                            <option value="46">Vermont</option>
+                                            <option value="47">Virginia</option>
+                                            <option value="48">Washington</option>
+                                            <option value="49">West Virginia</option>
+                                            <option value="50">Wisconsin</option>
+                                            <option value="51">Wyoming</option>
+                                            <option value="66">Other</option>
+                                        </select>
+                                    </label>
+                                    <label class="field">
+                                        <span class="field__label">Looking for</span>
+                                        <select name="category">
+                                            <option value="">Any topic</option>
+                                            <option value="97">Acute Care CEUs</option>
+                                            <option value="20">Aging &amp; Geriatrics CEUs</option>
+                                            <option value="153">DC PT CEUs</option>
+                                            <option value="11">Ethics CEUs</option>
+                                            <option value="29">Free Physical Therapy CEUs</option>
+                                            <option value="69">Home Health CEUs</option>
+                                            <option value="18">Neurological CEUs</option>
+                                            <option value="148">New Jersey CEUs</option>
+                                            <option value="53">Occupational Therapy CEUs</option>
+                                            <option value="89">Oncology CEUs</option>
+                                            <option value="35">Orthopedics &amp; Sports CEUs</option>
+                                            <option value="117">Pediatric CEUs</option>
+                                            <option value="90">Pelvic Floor CEUs</option>
+                                            <option value="152">Tennessee PT CEUs</option>
+                                        </select>
+                                    </label>
+                                    <fieldset class="filters__hours">
+                                        <legend class="field__label">Credit hours</legend>
+                                        <div>
+                                            <label><input type="radio" name="hours" value="" checked /><span>Any</span></label>
+                                            <label><input type="radio" name="hours" value="1-2" /><span>1–2</span></label>
+                                            <label><input type="radio" name="hours" value="3-4" /><span>3–4</span></label>
+                                            <label><input type="radio" name="hours" value="5" /><span>5+</span></label>
+                                        </div>
+                                    </fieldset>
+                                    <!-- Logged in: replace this link with <button type="submit" name="hide" value="1" class="btn btn--outline btn--block"><span>Hide courses you’ve taken</span></button> -->
+                                    <p class="filters__taken"><a href="/account-login.php">Log in to hide courses you’ve taken</a></p>
+                                    <button type="submit" class="btn btn--dark btn--block filters__submit"><span>Show courses</span></button>
+                                </div>
+                            </div>
+                            <aside class="go-unlimited">
+                                <h2>Unlimited CEUs</h2>
+                                <p>Take every course and exam for $99 a year.</p>
+                                <a href="/unlimited-ceus.php" class="btn btn--dark btn--block"><span>Go unlimited</span></a>
+                            </aside>
+                        </div>
+
+                        <section class="results" aria-label="Courses">
+                            <div class="results__bar">
+                                <p class="results__count" id="course-count" role="status" tabindex="-1">90 courses, 202 hours</p>
+                                <label class="field results__sort">
+                                    <span class="field__label">Sort by</span>
+                                    <select name="sort" id="course-sort">
+                                        <option value="">Newest</option>
+                                        <option value="title">Title, A to Z</option>
+                                        <option value="title-desc">Title, Z to A</option>
+                                        <option value="hours">Fewest hours</option>
+                                        <option value="hours-desc">Most hours</option>
+                                        <option value="price">Lowest price</option>
+                                        <option value="price-desc">Highest price</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="results__chips" id="course-chips"></div>
+                            <p class="results__board" id="course-board" hidden></p>
+                            <div class="no-results" id="no-results" hidden>
+                                <h2>No courses match all of that.</h2>
+                                <p id="no-results-tip"></p>
+                                <div class="no-results__fixes" id="no-results-fixes"></div>
+                                <p>Can’t find what you need? <a href="https://www.flextherapistceus.com/contact-us.php">Tell us what you’re looking for</a> so we can improve our course library.</p>
+                            </div>
+                            <!-- DEMO: every course links to course-details.html and every exam to exam-start.html. With PHP, use each course's own address (data-id is the course id) -->
+                            <ul class="listing" id="course-list">
+                            <li class="listing__item" data-id="2773" data-license="2 13 3" data-topics="97 53" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Low Back Pain: A Biopsychosocial Approach to Address Fear, Avoidance, and Barriers to Exercise</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours</span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Low Back Pain: A Biopsychosocial Approach to Address Fear, Avoidance, and Barriers to Exercise</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Low Back Pain: A Biopsychosocial Approach to Address Fear, Avoidance, and Barriers to Exercise</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2767" data-license="2 13 3" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">HIV/AIDS: Prevention, Treatment, and Patient Care</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: HIV/AIDS: Prevention, Treatment, and Patient Care</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: HIV/AIDS: Prevention, Treatment, and Patient Care</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2749" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Medical Errors Prevention: Patient Safety in Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Medical Errors Prevention: Patient Safety in Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Medical Errors Prevention: Patient Safety in Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2740" data-license="2 13 3" data-topics="53" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Introduction to Dual-Tasking In Clinical Practice</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Introduction to Dual-Tasking In Clinical Practice</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Introduction to Dual-Tasking In Clinical Practice</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2731" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Aquatic Therapy - Principles for Effective Clinical Outcomes</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Aquatic Therapy - Principles for Effective Clinical Outcomes</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Aquatic Therapy - Principles for Effective Clinical Outcomes</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2728" data-license="2 13 3" data-topics="53 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Rotator Cuff Dysfunction</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Rotator Cuff Dysfunction</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Rotator Cuff Dysfunction</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2723" data-license="2 13" data-topics="" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Turf Toe - Physical Therapy Intervention</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Turf Toe - Physical Therapy Intervention</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Turf Toe - Physical Therapy Intervention</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2698" data-license="2 13 3" data-topics="53 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Elbow Rehabilitation - Common Disorders and Treatment</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Elbow Rehabilitation - Common Disorders and Treatment</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Elbow Rehabilitation - Common Disorders and Treatment</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2688" data-license="2 13" data-topics="20" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Total Hip Replacement</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Aging &amp; Geriatrics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Total Hip Replacement</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Total Hip Replacement</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2635" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Telehealth Rehabilitation: Effective Strategies for Patient Care</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Telehealth Rehabilitation: Effective Strategies for Patient Care</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Telehealth Rehabilitation: Effective Strategies for Patient Care</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2621" data-license="2 13" data-topics="20 18 152" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Alzheimer’s Disease: Prevalence, Impact, and Caregiving for Physical Therapists and Assistants</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Aging &amp; Geriatrics</span><span>Neurological</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Alzheimer’s Disease: Prevalence, Impact, and Caregiving for Physical Therapists and Assistants</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Alzheimer’s Disease: Prevalence, Impact, and Caregiving for Physical Therapists and Assistants</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2620" data-license="2 13 3" data-topics="97 153 148 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Wheelchairs - Clinical Perspectives</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Wheelchairs - Clinical Perspectives</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Wheelchairs - Clinical Perspectives</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2619" data-license="2 13" data-topics="89 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Oncology: Role of Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Oncology</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Oncology: Role of Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Oncology: Role of Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2618" data-license="2 13" data-topics="" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Gluteal Amnesia</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Gluteal Amnesia</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Gluteal Amnesia</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2612" data-license="2 13" data-topics="148" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">AFO - Ankle Foot Orthoses: Analysis &amp; Application of Various Types</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: AFO - Ankle Foot Orthoses: Analysis &amp; Application of Various Types</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: AFO - Ankle Foot Orthoses: Analysis &amp; Application of Various Types</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2609" data-license="2 13" data-topics="18 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Parkinson’s Disease: Comparing Exercise Modalities for Physical Therapy Practice</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Neurological</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Parkinson’s Disease: Comparing Exercise Modalities for Physical Therapy Practice</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Parkinson’s Disease: Comparing Exercise Modalities for Physical Therapy Practice</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2603" data-license="2 13" data-topics="20 152" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Fall Prevention: Strategies for Physical Therapists and Assistants</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Aging &amp; Geriatrics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Fall Prevention: Strategies for Physical Therapists and Assistants</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Fall Prevention: Strategies for Physical Therapists and Assistants</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2586" data-license="3" data-topics="53" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Sensory Processing</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Sensory Processing</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Sensory Processing</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2585" data-license="2 13" data-topics="153 89" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Organ Transplantation - Role of Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Oncology</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Organ Transplantation - Role of Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Organ Transplantation - Role of Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2581" data-license="2 13" data-topics="97 53 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Balloon Rotator Cuff Surgery: A Guide for Physical Therapists and Assistants</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Balloon Rotator Cuff Surgery: A Guide for Physical Therapists and Assistants</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Balloon Rotator Cuff Surgery: A Guide for Physical Therapists and Assistants</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2560" data-license="2 13 3" data-topics="53 35" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Comprehensive Management of Ankle Sprains: Anatomy, Diagnosis, and Treatment Protocols</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Comprehensive Management of Ankle Sprains: Anatomy, Diagnosis, and Treatment Protocols</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Comprehensive Management of Ankle Sprains: Anatomy, Diagnosis, and Treatment Protocols</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2537" data-license="2 13 3" data-topics="18 53" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Sensory Integration for Autism Spectrum Disorder (ASD): Enhancing Function Through Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Neurological</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Sensory Integration for Autism Spectrum Disorder (ASD): Enhancing Function Through Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Sensory Integration for Autism Spectrum Disorder (ASD): Enhancing Function Through Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2523" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Leveraging AI and Motion Capture in Orthopedic Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Leveraging AI and Motion Capture in Orthopedic Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Leveraging AI and Motion Capture in Orthopedic Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2522" data-license="2 13" data-topics="" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Blood Flow Restriction (BFR) Training for Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours</span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Blood Flow Restriction (BFR) Training for Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Blood Flow Restriction (BFR) Training for Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2521" data-license="2 13" data-topics="18" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">The Vagus Nerve: Considerations for Physical Therapists</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Neurological</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: The Vagus Nerve: Considerations for Physical Therapists</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: The Vagus Nerve: Considerations for Physical Therapists</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2516" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Gamification and Virtual Reality in Physical Therapy: Enhancing Patient Engagement and Outcomes</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Gamification and Virtual Reality in Physical Therapy: Enhancing Patient Engagement and Outcomes</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Gamification and Virtual Reality in Physical Therapy: Enhancing Patient Engagement and Outcomes</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2488" data-license="2 13 3" data-topics="53" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Bridge-Enhanced Anterior Cruciate Ligament Repair</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Bridge-Enhanced Anterior Cruciate Ligament Repair</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Bridge-Enhanced Anterior Cruciate Ligament Repair</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2483" data-license="2 13 3" data-topics="35" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Sacral and Pelvic Ring Injuries</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Sacral and Pelvic Ring Injuries</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Sacral and Pelvic Ring Injuries</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2459" data-license="2 13 3" data-topics="18 53" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Multiple Sclerosis</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Neurological</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Multiple Sclerosis</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Multiple Sclerosis</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2444" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Hormetic Stress - Successful Integration into Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Hormetic Stress - Successful Integration into Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Hormetic Stress - Successful Integration into Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2437" data-license="2 13 3" data-topics="11 148" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics for Social Media</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics for Social Media</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics for Social Media</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2433" data-license="2 13" data-topics="" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Inclusion-Body Myositis</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Inclusion-Body Myositis</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Inclusion-Body Myositis</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2422" data-license="" data-topics="11" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics in Massage Therapy: Renewing Professional Integrity</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics in Massage Therapy: Renewing Professional Integrity</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics in Massage Therapy: Renewing Professional Integrity</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2418" data-license="2 13" data-topics="" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Muscular Dystrophy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Muscular Dystrophy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Muscular Dystrophy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2404" data-license="2 13" data-topics="35" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Pilates - Integration into Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Pilates - Integration into Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Pilates - Integration into Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="2401" data-license="2 13" data-topics="11" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Georgia Ethics and Jurisprudence</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours</span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Georgia Ethics and Jurisprudence</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Georgia Ethics and Jurisprudence</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1487" data-license="2 13 3" data-topics="53" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Texas Human Trafficking Prevention</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Texas Human Trafficking Prevention</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Texas Human Trafficking Prevention</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1481" data-license="2 13" data-topics="11" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Alabama Jurisprudence: A Guide for Physical Therapists and Assistants</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Alabama Jurisprudence: A Guide for Physical Therapists and Assistants</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Alabama Jurisprudence: A Guide for Physical Therapists and Assistants</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1468" data-license="2 13" data-topics="" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Child Abuse Identification and Reporting</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Child Abuse Identification and Reporting</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Child Abuse Identification and Reporting</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1463" data-license="2 13 3" data-topics="53" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Sexual Harassment Prevention Training</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Sexual Harassment Prevention Training</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Sexual Harassment Prevention Training</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1457" data-license="2 13" data-topics="97" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Stroke - Role of Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Stroke - Role of Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Stroke - Role of Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1449" data-license="2 13" data-topics="" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Mindfulness Interventions in Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Mindfulness Interventions in Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Mindfulness Interventions in Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1448" data-license="2 13" data-topics="" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Integrating Yoga and Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Integrating Yoga and Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Integrating Yoga and Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1444" data-license="2 13" data-topics="90" data-hours="1.5" data-price="13.5">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Pelvic Floor Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Pelvic Floor</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1.5 hours</span><span class="listing__price">$13.50</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Pelvic Floor Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Pelvic Floor Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1435" data-license="2 13 3" data-topics="53" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Low Back Pain - Clinical Assessment and Treatment</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Low Back Pain - Clinical Assessment and Treatment</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Low Back Pain - Clinical Assessment and Treatment</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1434" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Cultural Competence and Considerations in Physical Therapy for LGBTQ+</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Cultural Competence and Considerations in Physical Therapy for LGBTQ+</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Cultural Competence and Considerations in Physical Therapy for LGBTQ+</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1422" data-license="2 13" data-topics="20" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Geriatric Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Aging &amp; Geriatrics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Geriatric Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Geriatric Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1415" data-license="2 13" data-topics="97" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Temporomandibular Joint Disorders - Diagnostics and Treatment Considerations</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Temporomandibular Joint Disorders - Diagnostics and Treatment Considerations</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Temporomandibular Joint Disorders - Diagnostics and Treatment Considerations</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1395" data-license="2 3" data-topics="" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Cultural Competency</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Cultural Competency</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Cultural Competency</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1366" data-license="2 13 3" data-topics="29 53" data-hours="1" data-price="0">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Pain and Symptom Management</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">Free</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Pain and Symptom Management</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Pain and Symptom Management</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1352" data-license="2 13 3" data-topics="" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Suicide Prevention</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Suicide Prevention</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Suicide Prevention</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1339" data-license="2 13" data-topics="153" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Domestic Violence - Role of the Physical Therapist</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Domestic Violence - Role of the Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Domestic Violence - Role of the Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1338" data-license="2 13" data-topics="153" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Implicit Bias in Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Implicit Bias in Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Implicit Bias in Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1337" data-license="2 13" data-topics="153" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Human Trafficking - Training for Healthcare Practitioners</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Human Trafficking - Training for Healthcare Practitioners</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Human Trafficking - Training for Healthcare Practitioners</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1326" data-license="2 13" data-topics="11" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for Pennsylvania Physical Therapy</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for Pennsylvania Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for Pennsylvania Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1325" data-license="2 13" data-topics="153 117" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Pediatric Physical Therapy - Overview &amp; Considerations</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Pediatric</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Pediatric Physical Therapy - Overview &amp; Considerations</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Pediatric Physical Therapy - Overview &amp; Considerations</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1306" data-license="2 13" data-topics="11" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for Texas Physical Therapy</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for Texas Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for Texas Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1301" data-license="2 13" data-topics="11" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for California Physical Therapy</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for California Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for California Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1289" data-license="2 13" data-topics="" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Shockwave Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Shockwave Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Shockwave Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1288" data-license="2 13" data-topics="" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Pain Science</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Pain Science</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Pain Science</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1285" data-license="2 13" data-topics="153" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ehlers-Danlos Syndromes: Physical Therapy Considerations</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ehlers-Danlos Syndromes: Physical Therapy Considerations</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ehlers-Danlos Syndromes: Physical Therapy Considerations</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1276" data-license="2 13" data-topics="153 148" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Thoracic Outlet Syndrome</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Thoracic Outlet Syndrome</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Thoracic Outlet Syndrome</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1262" data-license="2 13" data-topics="153 148" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Achilles Tendon Injuries &amp; Rehabilitation</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Achilles Tendon Injuries &amp; Rehabilitation</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Achilles Tendon Injuries &amp; Rehabilitation</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1258" data-license="2 13" data-topics="153 148" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Cervical Radiculopathy - Clinical Application of Traction and Exercises</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Cervical Radiculopathy - Clinical Application of Traction and Exercises</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Cervical Radiculopathy - Clinical Application of Traction and Exercises</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1242" data-license="2 13 3" data-topics="97 53" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Vestibular Rehab - An Overview of Testing and Treatment Options</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Vestibular Rehab - An Overview of Testing and Treatment Options</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Vestibular Rehab - An Overview of Testing and Treatment Options</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1231" data-license="2 13" data-topics="97 153" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Shoulder - Adhesive Capsulitis: Clinical Assessment &amp; Treatment</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Shoulder - Adhesive Capsulitis: Clinical Assessment &amp; Treatment</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Shoulder - Adhesive Capsulitis: Clinical Assessment &amp; Treatment</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1221" data-license="2 13" data-topics="153" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Gluteus Muscle Function and Strengthening - A Practical Assessment and Application</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Gluteus Muscle Function and Strengthening - A Practical Assessment and Application</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Gluteus Muscle Function and Strengthening - A Practical Assessment and Application</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1218" data-license="2 13" data-topics="97" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">COVID-19: Long Haulers - Physical Therapy Role in Post-COVID Rehabilitation</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: COVID-19: Long Haulers - Physical Therapy Role in Post-COVID Rehabilitation</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: COVID-19: Long Haulers - Physical Therapy Role in Post-COVID Rehabilitation</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1209" data-license="2 13 3" data-topics="153 35" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Dehydration</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Dehydration</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Dehydration</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1193" data-license="2 13 3" data-topics="" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Basic Life Support for Healthcare Providers</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Basic Life Support for Healthcare Providers</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Basic Life Support for Healthcare Providers</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1188" data-license="2 13" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Changing Landscape of Outpatient Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Changing Landscape of Outpatient Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Changing Landscape of Outpatient Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1181" data-license="2 13" data-topics="153 69" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Balance Outcome Measures - Analysis of Variety of Balance Tests</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Home Health</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Balance Outcome Measures - Analysis of Variety of Balance Tests</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Balance Outcome Measures - Analysis of Variety of Balance Tests</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1180" data-license="2 13 3" data-topics="69 53" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Telehealth Rehabilitation</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Home Health</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Telehealth Rehabilitation</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Telehealth Rehabilitation</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1167" data-license="2 13 3" data-topics="97" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Human Trafficking</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Acute Care</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Human Trafficking</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Human Trafficking</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1162" data-license="2 13 3" data-topics="117" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Management of ACL Injuries in Children</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Pediatric</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Management of ACL Injuries in Children</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Management of ACL Injuries in Children</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1159" data-license="2 13 3" data-topics="20" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Complex Geriatric Patient</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Aging &amp; Geriatrics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Complex Geriatric Patient</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Complex Geriatric Patient</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1132" data-license="2 13 3" data-topics="20 53" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Alzheimer’s Disease and Exercise</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Aging &amp; Geriatrics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Alzheimer’s Disease and Exercise</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Alzheimer’s Disease and Exercise</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1127" data-license="2 13" data-topics="35" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Low-Level Laser Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Low-Level Laser Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Low-Level Laser Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1123" data-license="2 13" data-topics="11 148 152" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethical Considerations in the Practice of Physical Therapy</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours<a href="#hours-note" aria-label="Hours can vary, see note" data-tip="Course may have special hours depending on the state in which you’re licensed or the type of credit you need. Please see the course details page for more information.">*</a></span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethical Considerations in the Practice of Physical Therapy</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethical Considerations in the Practice of Physical Therapy</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1082" data-license="2 13 3" data-topics="35" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Torticollis</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Torticollis</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Torticollis</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="1051" data-license="2 13" data-topics="11" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for the Delaware Physical Therapist</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for the Delaware Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for the Delaware Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="951" data-license="2 13" data-topics="35" data-hours="6" data-price="54">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">ACL Repair Surgical Considerations</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Orthopedics &amp; Sports</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">6 hours</span><span class="listing__price">$54</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: ACL Repair Surgical Considerations</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: ACL Repair Surgical Considerations</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="890" data-license="2 13" data-topics="11" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics for the Oklahoma Physical Therapist</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics for the Oklahoma Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics for the Oklahoma Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="871" data-license="2 13" data-topics="11" data-hours="4" data-price="36">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for the Wisconsin Physical Therapist</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">4 hours</span><span class="listing__price">$36</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for the Wisconsin Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for the Wisconsin Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="850" data-license="2 13" data-topics="11" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for the Illinois Physical Therapist</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for the Illinois Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for the Illinois Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="849" data-license="2 13 3" data-topics="" data-hours="3" data-price="27">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">CPR: A Comprehensive Review of the Concepts Behind the Lifesaving Procedure</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">3 hours</span><span class="listing__price">$27</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: CPR: A Comprehensive Review of the Concepts Behind the Lifesaving Procedure</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: CPR: A Comprehensive Review of the Concepts Behind the Lifesaving Procedure</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="827" data-license="2" data-topics="11" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics and Jurisprudence for the Indiana Physical Therapist</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics and Jurisprudence for the Indiana Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics and Jurisprudence for the Indiana Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="741" data-license="2 13" data-topics="11" data-hours="1" data-price="9">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Ethics for the Louisiana Physical Therapist</a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span><span>Ethics</span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">1 hour</span><span class="listing__price">$9</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Ethics for the Louisiana Physical Therapist</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Ethics for the Louisiana Physical Therapist</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="715" data-license="2 13 3" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">HIV / AIDS</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: HIV / AIDS</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: HIV / AIDS</span></a>
+                                </div>
+                            </li>
+                            <li class="listing__item" data-id="75" data-license="2 13 3" data-topics="" data-hours="2" data-price="18">
+                                <div class="listing__main">
+                                    <h2 class="listing__title"><a href="course-details.html">Medical Errors Prevention</a> <a href="https://www.flextherapistceus.com/ce-broker.php" class="listing__broker" target="_blank" rel="noopener" data-tip="This course has been registered with CE Broker and will be instantly reported as soon as you pass and pay for the exam."><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /></a></h2>
+                                    <p class="listing__meta"><span class="listing__counts" hidden></span></p>
+                                </div>
+                                <p class="listing__facts"><span class="listing__hours">2 hours</span><span class="listing__price">$18</span></p>
+                                <div class="listing__actions">
+                                    <a href="course-details.html" class="btn btn--primary"><span>View course<span class="visually-hidden">: Medical Errors Prevention</span></span></a>
+                                    <a href="exam-start.html" class="listing__exam">Take exam<span class="visually-hidden">: Medical Errors Prevention</span></a>
+                                </div>
+                            </li>
+                            </ul>
+                            <div class="results__notes">
+                                <p id="hours-note">* Hours can differ depending on your state or the type of credit you need. See the course page for details.</p>
+                                <p><img src="images/icon-ce-broker.png" alt="CE Broker" width="40" height="45" /> Registered with CE Broker and reported as soon as you pass and pay for the exam.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </form>
+        </main>
+        <footer class="site-footer">
+            <div class="container">
+                <div class="site-footer__grid">
+                    <div class="site-footer__brand">
+                        <img src="https://www.flextherapistceus.com/images/logo-flex.png" alt="Flex Therapist CEUs" width="174" height="61" loading="lazy" />
+                        <p>Online continuing education for physical therapists, PTAs and occupational therapists since 2010.</p>
+                    </div>
+                    <div>
+                        <h3 class="site-footer__heading">Courses</h3>
+                        <ul>
+                            <li><a href="course-search.html">All courses</a></li>
+                            <li><a href="/ceu-categories/free-ceus.php">Free courses</a></li>
+                            <li><a href="/unlimited-ceus.php">Unlimited CEUs</a></li>
+                            <li><a href="/company-ceus.php">Company plans</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="site-footer__heading">Resources</h3>
+                        <ul>
+                            <li><a href="/state-license-requirements.php">State requirements</a></li>
+                            <li><a href="/resources/">PT resources</a></li>
+                            <li><a href="/physical-therapy-statistics.php">PT statistics</a></li>
+                            <li><a href="https://www.reddit.com/r/FlexTherapistCEUs/">r/FlexTherapistCEUs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="site-footer__heading">Support</h3>
+                        <ul>
+                            <li><a href="tel:+18004139636">1-800-413-9636</a></li>
+                            <li><a href="mailto:support@flextherapistceus.com">support@flextherapistceus.com</a></li>
+                            <li>Mon–Fri, 8:00 AM–4:30 PM PT</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="site-footer__legal">
+                    <p>© 2027 EdCompass, LLC · 2093 Philadelphia Pike #3733, Claymont, DE 19703</p>
+                    <ul>
+                        <li><a href="/about-us.php">About</a></li>
+                        <li><a href="/privacy-policy.php">Privacy</a></li>
+                        <li><a href="/terms.php">Terms</a></li>
+                        <li><a href="/legal.php">Legal</a></li>
+                        <li><a href="https://www.facebook.com/flexceus">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <div class="tip" id="course-tip" role="tooltip" hidden></div>
+        <script src="js/main.js" defer></script>
+        <script src="js/approvals.js" defer></script>
+        <script src="js/course-data.js" defer></script>
+        <script src="js/course-search.js" defer></script>
+    </body>
+</html>

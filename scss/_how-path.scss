@@ -1,0 +1,48 @@
+// ---------- How it works: path illustration ----------
+// Decorative line art beside the heading: course page, exam, certificate, then down to the demo.
+// Hidden on phones, where there is no empty space to fill. js/main.js draws the line and adds
+// .is-on to each graphic as the line reaches it; without JS the finished drawing just shows.
+
+.how-head { position: relative; display: flow-root; }
+
+.how-path {
+  display: none;
+
+  @include from($bp-md) {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: .75rem;
+    width: 34vw;
+    max-width: 30rem;
+    overflow: visible;
+    pointer-events: none;
+  }
+  @include from($bp-lg) { width: 38vw; }
+
+  // js/main.js relies on the 9 9 dash
+  &__line { stroke: $orange; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 9 9; }
+
+  &__sheet { fill: mix($paper, $ink, 7%); stroke: $paper; stroke-width: 3; }
+  &__clip  { fill: $ink; stroke: $paper; stroke-width: 3; }
+  &__inner { stroke: rgba($paper, .3); stroke-width: 1.5; }
+  &__text  { stroke: rgba($paper, .5); stroke-width: 4; stroke-linecap: round; }
+  &__fill, &__seal { fill: $orange; }
+  &__seal  { stroke: $ink; stroke-width: 3; }
+  &__title { stroke: $ink; stroke-width: 5; stroke-linecap: round; }
+  &__accent, &__tick { stroke: $orange; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  &__tick  { stroke: $ink; }
+
+  &__item {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+.how-path.is-animated .how-path__item {
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .2s, transform .55s $ease-spring;
+
+  &.is-on { opacity: 1; transform: none; }
+}
