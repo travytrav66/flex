@@ -41,11 +41,11 @@ td { padding: 0; vertical-align: top; }
 .footer .page { text-align: right; font-family: 'Bric Text'; font-weight: 700; font-size: 10pt; color: #1A1714; }
 .footer .page:after { content: counter(page); }
 
-/* Orange band, full bleed on page 1 */
-.masthead { background: #F8971C; margin: -0.6in -0.85in 0.3in; padding: 0.45in 0.85in 0.36in; }
+/* Dark band with an orange edge, full bleed on page 1. The logo's white text needs the dark ground. */
+.masthead { background: #1A1714; color: #FFFDF9; border-bottom: 0.1in solid #F8971C; margin: -0.6in -0.85in 0.3in; padding: 0.45in 0.85in 0.36in; }
 .masthead img { width: 1.6in; }
 .masthead h1 { margin: 0.26in 0 0; font-family: 'Bric Display'; font-weight: 800; line-height: 0.78; letter-spacing: -0.03em; }
-.masthead p { margin: 0.12in 0 0; font-family: 'Bric Text'; font-weight: 700; font-size: 13pt; line-height: 1; }
+.masthead p { margin: 0.12in 0 0; color: #F8971C; font-family: 'Bric Text'; font-weight: 700; font-size: 13pt; line-height: 1; }
 
 .q { page-break-inside: avoid; border-top: 1.5pt solid #1A1714; padding: 0.08in 0 0.12in; }
 .q .no { width: 0.6in; font-family: 'Bric Display'; font-weight: 800; font-size: 21pt; line-height: 0.9; letter-spacing: -0.03em; color: #E2740B; }
@@ -63,7 +63,7 @@ td { padding: 0; vertical-align: top; }
 <div class="footer"><table><tr><td><?= $e($title) ?></td><td class="page"></td></tr></table></div>
 
 <div class="masthead">
-  <img src="img/logo-brown.svg" alt="Flex CEUs">
+  <img src="img/logo-white.svg" alt="Flex CEUs">
   <h1 style="font-size: <?= $size ?>pt"><?= $e($title) ?></h1>
   <p>Course worksheet</p>
 </div>
