@@ -1,0 +1,423 @@
+// ------------------------------------------------------------
+// Statistics page (physical-therapy-statistics.html, js/statistics.js)
+// Chapter openers, figure panels and callouts follow the course PDFs.
+// To change a chart, edit its numbers and the matching --v in the HTML.
+// ------------------------------------------------------------
+$tan:   #BF9A62; // third part of a split bar
+$sand:  #DCCDB3; // "all other"
+$nav-h: 4.25rem;
+
+html:has(.stats-page) { scroll-padding-top: 0; } // sections set their own offset below
+
+// The category bar takes over the sticky spot, so the site header scrolls away here
+.stats-page {
+  overflow-x: clip; // main.css hides overflow, which would stop the category bar from sticking
+  .site-header { position: relative; top: 0; }
+}
+
+// ---------- Hero ----------
+.stats-hero {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2.5rem 3rem;
+
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.75rem, 6vw + .75rem, 5.5rem);
+    line-height: .92;
+    letter-spacing: -0.045em;
+  }
+  p { max-width: 34rem; margin-bottom: .75rem; font-size: 1.1875rem; line-height: 1.5; }
+  &__dates { color: $muted; }
+  .stats-hero__dates { margin: 0; font-size: 1.0625rem; }
+  img { width: 100%; aspect-ratio: 3 / 2; border-radius: $r-lg; object-fit: cover; }
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4rem;
+    padding-block: 4rem 5rem;
+  }
+}
+
+// ---------- Category bar ----------
+.stat-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: $paper;
+  border-block: 2px solid $ink;
+
+  ul {
+    display: flex;
+    gap: .25rem;
+    padding-block: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  li { flex: none; }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    padding: .5rem 1.125rem;
+    border-radius: 999px;
+    color: $ink;
+    font: 700 1.0625rem/1.2 $font-display;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .25s;
+    @include hover { background: $cream; }
+    &[aria-current] { background: $orange; }
+    &:focus-visible { outline-color: $ink; outline-offset: -3px; border-radius: 999px; }
+  }
+
+  @include from($bp-lg) { li { flex: 1; } }
+}
+
+// ---------- Chapter opener ----------
+.stat-section { scroll-margin-top: calc(#{$nav-h} - 2px); }
+
+.opener {
+  position: relative;
+  background: $ink;
+  color: $paper;
+
+  &__photo { width: 100%; height: 13rem; object-fit: cover; }
+
+  &__text { position: relative; padding-bottom: 2.25rem; }
+
+  &__num {
+    display: block;
+    margin-top: -4.5rem;
+    color: $orange;
+    font: 800 9rem/.8 $font-display;
+    letter-spacing: -0.05em;
+  }
+  &--plain &__num { margin-top: 0; padding-top: 2.5rem; }
+
+  h2 { margin: 1.5rem 0 0; font-size: clamp(2.25rem, 4vw + 1rem, 4.25rem); line-height: .95; letter-spacing: -0.04em; }
+
+  @include from($bp-md) {
+    &__photo { position: absolute; inset: 0 0 0 auto; width: 42%; height: 100%; }
+    &__text, &--plain &__text { display: flex; align-items: flex-end; gap: 2rem; min-height: 21rem; padding-block: 3.5rem 3rem; }
+    &__num, &--plain &__num { flex: none; margin: 0; padding: 0; font-size: 13rem; line-height: .72; }
+    h2 { max-width: 24rem; margin: 0; }
+    &:not(&--plain) h2 { max-width: calc(58vw - 14rem); font-size: clamp(2.25rem, 4vw, 3.75rem); }
+    &--plain h2 { max-width: 30rem; }
+    &--plain &__text { min-height: 17rem; }
+  }
+  @include from($bp-lg) {
+    &__num, &--plain &__num { font-size: 17rem; }
+    &__text { gap: 3rem; }
+    &:not(&--plain) h2 { max-width: calc(58vw - 20rem); }
+  }
+}
+
+// ---------- Grid ----------
+.stat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 2rem 4rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block: 3.5rem 6.5rem;
+    @each $n in 5, 6, 7, 12 { .span-#{$n} { grid-column: span $n; } }
+  }
+}
+.stack { display: grid; gap: inherit; grid-template-columns: minmax(0, 1fr); }
+
+.stat-lead { margin: 0; max-width: 40rem; font-size: 1.25rem; line-height: 1.45; }
+.stat-aside { margin: .25rem 0 0; max-width: 46rem; color: $muted; font-size: 1.0625rem; }
+
+.source {
+  margin: 0;
+  color: $muted;
+  font-size: .9375rem;
+  line-height: 1.4;
+  a { color: inherit; @include hover { color: $ink; } }
+}
+
+// ---------- Figure panel ----------
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  border-radius: $r;
+  background: $cream;
+
+  &__title { font-weight: 600; line-height: 1.35; span { margin-right: .25rem; color: $orange-ink; font-weight: 700; } }
+  &__note { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
+  &__point { margin: 0; font: 700 1.375rem/1.2 $font-display; letter-spacing: -0.02em; }
+  .source { margin-top: auto; }
+
+  @include from($bp-md) { padding: 2rem; }
+}
+
+// ---------- Bars ----------
+.bars {
+  display: grid;
+  gap: 1.125rem;
+
+  &__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .375rem 1rem; }
+  &__name { line-height: 1.3; }
+  &__value { font: 700 1.25rem/1.2 $font-display; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  &__track { display: block; order: 3; grid-column: 1 / -1; height: 1.25rem; overflow: hidden; border-radius: 999px; background: $card; }
+  &__fill {
+    display: block;
+    width: var(--v);
+    height: 100%;
+    border-radius: inherit;
+    background: $orange;
+    transition: width 1s $ease-out .2s;
+    &--ink { background: $ink; }
+  }
+
+  // Two rows, compared: bigger numbers
+  &--stack { gap: 1.5rem; .bars__value { font-size: 1.75rem; } .bars__track { height: 1.75rem; } }
+}
+.js [data-reveal]:not(.is-in) .bars__fill { width: 0; }
+
+// ---------- Pay range ----------
+.range {
+  p { margin: 0; font-size: 1rem; line-height: 1.3; }
+  strong { display: block; font: 700 1.375rem/1.15 $font-display; letter-spacing: -0.02em; }
+
+  .range__mid { width: max-content; margin-left: var(--x); translate: -50% 0; text-align: center; }
+  &__track { position: relative; height: 1.75rem; margin-block: .625rem; border-radius: 999px; background: $orange; }
+  &__dot { position: absolute; left: var(--x); top: -4px; bottom: -4px; width: 5px; translate: -50% 0; border-radius: 3px; background: $ink; box-shadow: 0 0 0 2px $cream; }
+  &__ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    p { max-width: 9rem; }
+    p:last-child { text-align: right; }
+    @include from($bp-md) { p { max-width: none; } }
+  }
+}
+
+// ---------- Split bar (parts of a whole) and its key ----------
+.share {
+  display: flex;
+  gap: 2px;
+  height: 3.25rem;
+  overflow: hidden;
+  border-radius: $r-sm;
+
+  &__part {
+    flex: var(--v) 1 0;
+    display: grid;
+    align-items: center;
+    min-width: 0;
+    padding-left: .625rem;
+    background: $orange;
+    color: $ink;
+    font: 700 1rem/1 $font-display;
+    letter-spacing: -0.02em;
+
+    &--2 { background: $ink; color: $paper; }
+    &--3 { background: $tan; }
+    &--4 { background: $sand; }
+  }
+  // Narrow parts have no room for a number on phones. The key below has it.
+  &__part { font-size: 0; &--1 { font-size: 1rem; } }
+  @include from($bp-md) { height: 4rem; &__part { font-size: 1.0625rem; padding-left: 1rem; &--1 { font-size: 1.375rem; } } }
+}
+.fig--race .share__part--3 { background: $sand; }
+
+.share-key {
+  display: grid;
+  gap: .5rem 2rem;
+
+  &__item {
+    display: flex;
+    align-items: baseline;
+    gap: .625rem;
+    line-height: 1.3;
+    &::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px; background: $orange; translate: 0 1px; }
+    &--2::before { background: $ink; }
+    &--3::before { background: $tan; }
+    &--4::before { background: $sand; }
+    strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+  }
+  @include from($bp-md) {
+    display: flex;
+    flex-wrap: wrap;
+    &__item strong { margin-left: 0; }
+  }
+}
+.fig--race .share-key__item--3::before { background: $sand; }
+
+// ---------- 100 dots ----------
+.dots {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(.375rem, 1.6vw, .625rem);
+  width: 100%;
+  max-width: 24rem;
+  i { aspect-ratio: 1; border-radius: 50%; background: $orange; &.is-men { background: $ink; } }
+}
+
+// ---------- Callouts ----------
+.callout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem 1.25rem;
+  border-radius: $r;
+  background: $orange;
+
+  p { max-width: 30rem; margin: 0 0 1rem; font-size: 1.1875rem; line-height: 1.4; }
+  &__num.callout__num { margin-bottom: .75rem; font: 800 clamp(3.5rem, 5.5vw + 1rem, 5.5rem)/.9 $font-display; letter-spacing: -0.05em; }
+  .source { margin: 0; color: $ink; font-size: .9375rem; }
+
+  &--ink { background: $ink; color: $paper; .callout__num { color: $orange; } .source { color: rgba($paper, .75); a { @include hover { color: $paper; } } } }
+
+  @include from($bp-md) { padding: 2rem; }
+}
+
+// ---------- Lists on a card ----------
+.aside {
+  padding: 1.75rem 1.25rem;
+  border-radius: $r;
+  background: $card;
+  box-shadow: $shadow;
+
+  h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+  .source + h3 { margin-top: 2rem; margin-bottom: .5rem; }
+  p { margin-bottom: .75rem; }
+  .source { margin: 0; }
+  ul, ol { margin-bottom: 1rem; }
+  li { padding-block: .75rem; border-top: 1px solid $line; line-height: 1.4; }
+
+  ol { counter-reset: n; }
+  ol li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: .5rem;
+    &::before { content: counter(n); color: $orange-ink; font: 700 1.125rem/1.5 $font-display; }
+  }
+
+  @include from($bp-md) { padding: 2rem; }
+  @include from($bp-lg) {
+    &--row {
+      ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+      li { border-top: 2px solid $ink; }
+    }
+  }
+}
+
+// ---------- Ruled facts ----------
+.facts {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 1.5rem;
+
+  li { padding-top: 1rem; border-top: 2px solid $ink; }
+  strong { display: block; margin-bottom: .5rem; font: 800 3.25rem/.95 $font-display; letter-spacing: -0.045em; }
+  p:not(.source) { margin-bottom: .625rem; line-height: 1.45; }
+  &--places strong { font-size: 1.75rem; line-height: 1.05; letter-spacing: -0.03em; }
+
+  @include from($bp-md) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
+
+// ---------- Side heading with text, as in the PDFs ----------
+.reasons {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1rem;
+
+  h3 { margin: 0; font-size: 1.75rem; line-height: 1.05; }
+  h4 { margin: 0 0 .5rem; color: $orange-ink; font: 700 1.25rem/1.2 $font-display; letter-spacing: -0.02em; }
+  p { margin: 0; }
+
+  @include from($bp-md) { grid-template-columns: 1fr 1fr; gap: 2rem; h3, .source { grid-column: 1 / -1; } }
+  @include from($bp-lg) {
+    grid-template-columns: 13rem 1fr 1fr;
+    gap: 1.25rem 3rem;
+    h3 { grid-column: 1; }
+    .source { grid-column: 2 / -1; }
+  }
+}
+
+.skills {
+  padding: 1.75rem 1.25rem;
+  border-radius: $r;
+  background: $peach;
+
+  h3 { margin-bottom: 1.25rem; font-size: 1.5rem; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  li { padding: .5rem 1.125rem; border-radius: 999px; background: $card; font-weight: 600; }
+  .source { color: $ink; }
+  @include from($bp-md) { padding: 2rem; }
+}
+
+// ---------- Tables: stacked rows on phones ----------
+.stat-table, .state-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr, th, td { display: block; }
+  tbody tr { padding-block: 1rem; border-top: 1px solid rgba($ink, .18); }
+  tbody tr:last-child { padding-bottom: 0; }
+  th { margin-bottom: .5rem; text-align: left; font: 700 1.1875rem/1.25 $font-display; letter-spacing: -0.02em; }
+  small { display: block; color: $muted; font: 400 1rem/1.4 $font-body; letter-spacing: 0; }
+  td { display: flex; justify-content: space-between; gap: 1rem; padding-block: .125rem; font-weight: 600; }
+  td::before { content: attr(data-label); color: $muted; font-weight: 400; }
+
+  @include from($bp-md) {
+    thead { position: static; width: auto; height: auto; clip-path: none; }
+    thead, tbody { display: table-row-group; }
+    tr { display: table-row; }
+    th, td { display: table-cell; margin: 0; padding: .875rem 1.5rem .875rem 0; border-top: 1px solid rgba($ink, .18); vertical-align: middle; }
+    td { font-size: 1.1875rem; }
+    td::before { content: none; }
+    thead th { padding-top: 0; border: 0; color: $muted; font: 400 1rem/1.3 $font-body; letter-spacing: 0; }
+    tbody tr:last-child > * { padding-bottom: 0; }
+    th:last-child, td:last-child { padding-right: 0; text-align: right; }
+  }
+}
+.stat-table {
+  &__bar { display: none; }
+  @include from($bp-md) {
+    td:nth-child(2) { width: 34%; white-space: nowrap; }
+    &__bar { display: inline-block; width: calc((100% - 5.5rem) * var(--v) / 100%); height: 1.25rem; margin-right: .75rem; border-radius: 999px; background: $orange; vertical-align: -.15em; }
+  }
+}
+.state-table {
+  &__cell { display: grid; grid-template-columns: clamp(3rem, 20vw, 5.5rem) 4.75rem; align-items: center; gap: .75rem; text-align: right; }
+  .bars__track { height: .875rem; order: 0; grid-column: auto; }
+  @include from($bp-md) {
+    td:nth-child(2), td:nth-child(3) { width: 34%; }
+    &__cell { grid-template-columns: minmax(0, 1fr) 5.25rem; text-align: left; }
+    .bars__track { height: 1.25rem; }
+  }
+}
+
+// ---------- Quotes ----------
+.stat-quote {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 2px solid $ink;
+  blockquote { margin: 0 0 1rem; font: 700 clamp(1.375rem, 1vw + 1.1rem, 1.75rem)/1.25 $font-display; letter-spacing: -0.02em; text-wrap: pretty; }
+}
+
+// ---------- Course link ----------
+.stats-next {
+  padding-block: 3rem 5rem;
+  h2 { margin-bottom: .75rem; font-size: clamp(2rem, 3vw + 1rem, 3.25rem); }
+  p { margin-bottom: 1.5rem; font-size: 1.1875rem; }
+  @include from($bp-lg) { padding-block: 0 7rem; }
+}
